@@ -1,0 +1,1003 @@
+WINDOW: last 24h, since 2026-12-14T02:20:57Z (generated 2026-12-15 02:20 UTC)
+FOCUS REPOS (deep dive + contribution suggestions): hiero-sdk-js, hiero-sdk-tck, hiero-sdk-java, solo, hiero-solo-action, hiero-json-rpc-relay
+
+== RELEASES ==
+  [hiero-mirror-node] v0.169.0-rc2 (pre-release) 2026-12-14  https://github.com/hiero-ledger/hiero-mirror-node/releases/tag/v0.169.0-rc2
+  [hiero-mirror-node] v0.169.0-rc1 (pre-release) 2026-12-14  https://github.com/hiero-ledger/hiero-mirror-node/releases/tag/v0.169.0-rc1
+
+== NEW ISSUES (15 human, 0 bot) ==
+[hiero-sdk-python] (watchlist)
+  #2833 TokenTransferList._to_proto() drops expected_decimals=0  [by Yashraj-Jangra; labels: pending-review; 1 comments]
+    https://github.com/hiero-ledger/hiero-sdk-python/issues/2833
+    > ### Description Passing `expected_decimals=0` for a 0-decimal fungible token drops the field in `TokenTransferList._to_proto()` (`src/hiero_sdk_python/tokens/token_transfer_list.py` line 77): ```python expected_decimals={"value": self.expected_decimals} if self.expected_decimals else None, ``` Becau…
+[hiero-mirror-node] (watchlist)
+  #14886 Return 400 with a message when `/contracts/simulate` gets multiple `block_state_calls` entries and `simulateMultipleBlocks` is disabled  [by ValentinVPK; labels: bug, web3]
+    https://github.com/hiero-ledger/hiero-mirror-node/issues/14886
+    > ### Problem When `hiero.mirror.web3.evm.simulateMultipleBlocks` is false, a `POST /api/v1/contracts/simulate` request with more than one `block_state_calls` entry returns 501 with an empty detail. `ContractController` sets the reason "Multiple block_state_calls entries are not supported.", but `Gene…
+[hiero-json-rpc-relay] (watchlist)
+  #6096 `eth_getBalance` answers a block number beyond the head with the current balance and caches it  [by ValentinVPK; labels: bug]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6096
+    > ### Description ### Description `AccountService.extractBlockNumberAndTimestamp` treats a requested block as the tip when it is close to the latest block: ```ts const blockDiff = Number(latestBlock.blockNumber) - requestedBlockNumber; if (blockDiff <= constants.LATEST_BLOCK_TOLERANCE) { return { isLa…
+  #6095 `eth_getLogs` without `fromBlock`/`toBlock` is cached for the full `CACHE_TTL`  [by ValentinVPK; labels: bug]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6095
+    > ### Description `eth_getLogs` uses `@cache` with `skipNamedParams` so that results for `latest`, `pending`, `finalized` and `safe` are not cached. `shouldSkipCachingForNamedParams` in `cache.decorator.ts` only matches those literal strings: ```ts const actualValue = input[key]; if (allowedValues.som…
+  #6094 `eth_call` with a block hash fails on mainnet and testnet  [by ValentinVPK; labels: bug]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6094
+    > ### Description Since #5368 (v0.79.0), `ContractService.call` sends a block hash straight to the mirror node's `/api/v1/contracts/call` in the `block` field. The mirror node looks the 32-byte hash up as a prefix of its 48-byte block hash. On mainnet and testnet this lookup does not finish: the mirro…
+  #6093 `eth_getCode` returns `0x` for a block number that does not exist  [by ValentinVPK; labels: bug]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6093
+    > ### Description `ContractService.getCode` checks that the requested block exists only when the block is given as a hash: ```ts if (isBlockHash(blockNumber) && !(await this.common.getHistoricalBlockResponse(requestDetails, blockNumber, true))) { throw predefined.RESOURCE_NOT_FOUND(`block '${blockNumb…
+  #6092 `eth_getTransactionCount` at a historical block can return the current nonce  [by ValentinVPK; labels: bug]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6092
+    > ### Description For blocks more than `MAX_BLOCK_RANGE` (5) behind the tip, `AccountService.getAccountNonceFromContractResult` reconstructs the nonce from `/api/v1/accounts/{address}?transactiontype=ETHEREUMTRANSACTION&timestamp=lte:<block.to>&limit=2&order=desc`. That list contains every Ethereum tr…
+  #6091 `eth_estimateGas` ignores the block parameter  [by ValentinVPK; labels: bug]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6091
+    > ### Description `ContractService.estimateGas` accepts `blockParam` but never uses it. `estimateGasFromMirrorNode` posts `{ ...transaction, estimate: true }` to `/api/v1/contracts/call` with no `block` field, so the mirror node always estimates against `latest`. `eth_call` passes the block correctly …
+  #6090 [Tracking] Mirror Node backfill of the missing testnet transactions  [by ValentinVPK]
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6090
+    > ### Problem The testnet Mirror Node has no `transaction` rows between 2024-02-23 20:04 and 2024-02-24 05:41 UTC (hiero-ledger/hiero-mirror-node#14868). The 545 synthetic transactions in that window (529 blocks, `834032` to `849483`) cannot be found by hash, so `eth_getTransactionReceipt` returned `n…
+[hiero-consensus-node] (other)
+  #28769 Redundant listener interfaces in swirlds-state-api SPI  [by artemananiev; labels: Tech Debt Reduced, Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28769
+    > `com.swirlds.state.spi` (in the `swirlds-state-api` Java module) package provide 3 interface classes for state listeners: * `SingletonChangeListener` …
+  #28768 Improve commit listeners in VirtualMapStateImpl  [by artemananiev; labels: Performance, Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28768
+    > `VirtualMapStateImpl` stores all singleton, queue, and KV states (indirectly, in `MerkleStates` subclasses). When a commit listener is added to `Virtu…
+  #28767 [CLPR] Check that the peer's queue was fully received before closing a DRAINED channel  [by viniciusjssouza]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28767
+    > ## Problem A DRAINED channel can move to CLOSED while REPLY messages from the peer are still queued for it. These messages are never delivered. `ClprS…
+  #28765 Improve merkle states synchronization in VirtualMapStateImpl  [by artemananiev; labels: Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28765
+    > `VIrtualMapStateImpl.MerkleStates` contains three collections of states (for singletons, queues, and KVs): ```java protected final Map<Integer, Readab…
+  #28763 Removed dependency on Caffeine cache  [by abies]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28763
+  #28751 Reenable verifications  [by netopyr]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28751
+    > Several checks were disabled while the simulated network rewrite was ongoing. As the rewrite is finished now, we can enable the check.
+
+== NEW PULL REQUESTS (33 human, 12 bot) ==
+[hiero-sdk-js] (watchlist)
+  #4903 test: cover EcdsaPublicKey parsing and ECDSA recovery IDs  [by akysil]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4903
+    > Closes #4872 Adds nine unit tests for ECDSA public-key parsing, equality and signature recovery in the cryptography package. The two existing `toBytesRawUncompressed` tests are unchanged. There are no production changes. ## Approach Use one fixed public key in raw, legacy DER, standard DER and uncom…
+  #4902 feat: add ScheduleId.equals()  [by akysil]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4902
+    > Closes #4865 Adds `ScheduleId.equals()` so callers can check whether two IDs identify the same schedule. The checksum does not affect equality. ## Approach Compare shard, realm and schedule number using `Long.eq()`, following `TokenId.equals()`. This keeps equality independent of ordering and string…
+  #4901 feat: add FileId.equals()  [by akysil]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4901
+    > Closes #4863 Adds `FileId.equals()` so callers can check whether two file IDs identify the same file without interpreting the result of `compare()`. ## Approach Compare shard, realm and num with `Long.eq()`, following `TokenId.equals()`. The optional checksum is ignored, so `0.0.123-vfmkw` and `0.0.…
+  #4900 test: add unit tests for TokenKeyValidation  [by harshthite593-cell]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4900
+    > **Description**: Add unit tests for `TokenKeyValidation`, which previously had no unit test coverage for `toString()`, `valueOf()`, `_fromCode()`, and frozen strategy instances. Changes: * Add `test/unit/TokenKeyValidation.js` * Cover `toString()` output for known and unknown codes * Cover `valueOf(…
+  #4899 chore(release): v2.92.0-beta.1  [by ddeskov-limechain; DRAFT; 1 comments]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4899
+    > ## Summary - Prepare `@hiero-ledger/sdk@2.92.0-beta.1` for CLPR v0.2 Mirror Node testing with `@hiero-ledger/proto@2.33.0-beta.1` and `@hiero-ledger/cryptography@1.25.0-beta.1`. - Use `sdk-prerelease`, the output already used for npm beta tagging, to mark the generated GitHub release as a prerelease…
+[hiero-sdk-python] (watchlist)
+  #2834 feat(network): add SemanticVersion, NetworkVersionInfo  [by anchit-goel; labels: queue:junior-committer, open to community review; 1 comments]
+    https://github.com/hiero-ledger/hiero-sdk-python/pull/2834
+    > **Description**: Add `SemanticVersion`, `NetworkVersionInfo`, and `NetworkVersionInfoQuery` to query a network's HAPI protobuf and Hiero services versions. * Add frozen dataclasses `SemanticVersion` and `NetworkVersionInfo` in `hiero_sdk_python.network` with protobuf conversion (`_from_proto`/`_to_p…
+[solo] (watchlist)
+  #6521 feat(tck): add the bypass audit action  [by Ivo-Yankov; labels: PR: Needs Approval; 4 comments]
+    https://github.com/hiero-ledger/solo/pull/6521
+    > ## Description Closes #6390. Stacked on #6509 (the rollout gate). Retarget to `main` once that merges. #6509 wrote down how a bypass is audited and left the audit job itself for later. This PR adds it, which finishes the Solo-side work for #6390. What is left on the issue needs repository admins and…
+[hiero-mirror-node] (watchlist)
+  #14895 Deploy v0.169.0-rc2 to perf  [by xin-hedera; labels: deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14895
+    > **Description**: This PR deploys v0.169.0-rc2 to perf **Related issue(s)**: Fixes # **Notes for reviewer**: **Checklist** - [ ] Documented (Code comments, README, etc.) - [ ] Tested (unit, integration, etc.)
+  #14894 Deploy v0.169.0-rc2 to staging  [by xin-hedera; labels: deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14894
+    > **Description**: This PR deploys v0.169.0-rc2 to staging. **Related issue(s)**: Fixes # **Notes for reviewer**: **Checklist** - [ ] Documented (Code comments, README, etc.) - [ ] Tested (unit, integration, etc.)
+  #14893 Fix CLPR schema revision failing on temp table type dependencies (cherry-pick)  [by jnels124; labels: bug, importer]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14893
+    > (cherry picked from commit 1e05ac895c259b861aab35b0b7c8f98303e6b927)
+  #14892 Fix CLPR schema revision failing on temp table type dependencies  [by jnels124; labels: bug, importer]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14892
+    > - Replace `V1.133.1` / `V2.38.1` with `V1.133.2` / `V2.38.2` - Drop the CLPR temp tables first, since they depend on the enum types the revision drops, which made the migration fail on databases already at 0.168.0 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  #14891 Move previewnet to C4D/N4 with Hyperdisk storage  [by nirbosl; labels: deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14891
+    > **Description**: - Move `previewnet` to C4D/N4 with Hyperdisk storage **Related issue(s)**: - #14599 **Notes for reviewer**: Do NOT merge after approval, I need to time it correctly after the Terraform operations. **Checklist** - Tested and verified in #14418
+  #14890 Bump versions for v0.170.0-SNAPSHOT  [by hedera-github-bot; labels: dependencies]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14890
+    > Bump versions for v0.170.0-SNAPSHOT
+  #14889 Add k6 tests for eth_simulateV1  [by martingeorgiev1; labels: enhancement, test]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14889
+    > **Description**: Add k6 tests for `POST /api/v1/contracts/simulate` with a best and a worst case request, to measure its performance. * Add `simulateAllDisabled` k6 test with a single call without overrides * Add `simulateAllEnabled` k6 test with the maximum calls in a block, block and state overrid…
+  #14888 Move staging-lg to C4D/N4 with Hyperdisk storage  [by nirbosl; labels: ops, deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14888
+    > **Description**: - Move `staging-lg` to C4D/N4 with Hyperdisk storage **Related issue(s)**: - #14599 **Notes for reviewer**: Do NOT merge after approval, I need to time it correctly after the Terraform operations. **Checklist** - Tested and verified in #14418
+  #14887 Enhance validation in hook storage change persistance  [by bilyana-gospodinova; labels: bug, importer]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14887
+    > **Description**: Enhances the validation in hook storage changes in a way that only the last value will be persisted in case of duplicate (owner_id, hook_id, key, consensus_timestamp) keys. This is a change is only for prevention. A normal consensus stream does not contain this duplicate. Fixes http…
+[hiero-block-node] (watchlist)
+  #4216 feat(tools): download record files from any S3-compatible bucket  [by rockysingh; labels: Feature Enhancement, Block Node Tools; DRAFT; 1 comments]
+    https://github.com/hiero-ledger/hiero-block-node/pull/4216
+    > ## Reviewer Notes * Adds `ConcurrentDownloadManagerS3`, a `ConcurrentDownloadManager` on the Bucky S3 client, so record files can be read from any S3-compatible bucket (AWS S3, MinIO, the GCS S3 interoperability API). * Adds `DownloadManagerFactory`. It picks the S3 manager when `GCS_HMAC_ACCESS_ID`…
+  #4215 docs: fix dead external links  [by AlfredoG87; labels: Documentation; 1 comments]
+    https://github.com/hiero-ledger/hiero-block-node/pull/4215
+    > ## Reviewer Notes `hips.hedera.com` is now a single-page app that routes on `#hip-NNNN`, so every `https://hips.hedera.com/hip/hip-NNNN` link in the docs returns 404. That covers 61 of the 63 errors in the link-rot report (#3862), and it fails the advisory "External links in changed files" check on …
+[hiero-consensus-node] (other)
+  #28766 fix: 28765: Improve merkle states synchronization in VirtualMapStateImpl  [by artemananiev; labels: Platform; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28766
+    > Fixes: https://github.com/hiero-ledger/hiero-consensus-node/issues/28765 Signed-off-by: Artem Ananev <artem.ananev@hashgraph.com> Contributed-by: Jasp…
+  #28764 fix: skip CLPR delivery to targets that are not applications  [by JivkoKelchev; DRAFT; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28764
+    > ## Description A DATA message whose target is not a 20-byte address of a contract (or an EIP-7702 delegated account) is no longer called. It gets an `…
+  #28762 chore: Mirror PR for 28615  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28762
+    > Mirror of #28615 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28761 chore: Mirror PR for 27893  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28761
+    > Mirror of #27893 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28760 chore: Mirror PR for 28482  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28760
+    > Mirror of #28482 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28759 chore: Mirror PR for 28574  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28759
+    > Mirror of #28574 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28758 chore: Mirror PR for 28601  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28758
+    > Mirror of #28601 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28757 chore: Mirror PR for 28602  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28757
+    > Mirror of #28602 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28756 chore: Mirror PR for 28603  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28756
+    > Mirror of #28603 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28755 chore: Mirror PR for 28614  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28755
+    > Mirror of #28614 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28754 chore: Mirror PR for 28616  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28754
+    > Mirror of #28616 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28753 chore: Mirror PR for 28617  [by ibankov; 2 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28753
+    > Mirror of #28617 (forked PR by @ruslanvelkov-beep) to run the full MATS suite with repository secrets. Do not merge this mirror — the original PR is m…
+  #28752 feat: throttle hook gas of crypto transfers  [by petreze; 4 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28752
+    > **Description**: A CryptoTransfer with EVM allowance hooks now claims their gas from the gas throttle at ingest and at consensus, as a ContractCall cl…
+[hiero-mirror-node-explorer] (other)
+  #2941 chore: add interface definitions related to CLPR channels endpoint  [by svienot; 1 comments]
+    https://github.com/hiero-ledger/hiero-mirror-node-explorer/pull/2941
+    > **Description**: Add definitions for `ClprChannelsResponse` and underlying interfaces.
+  #2940 chore: removing unnecessary  npm-run-all dependency  [by ericleponner; 1 comments]
+    https://github.com/hiero-ledger/hiero-mirror-node-explorer/pull/2940
+    > **Description**: Changes below remove unnecessary `npm-run-all` dependency. **Checklist** - [ ] Documented (Code comments, README, etc.) - [x] Tested …
+
+== MERGED PULL REQUESTS (40 human, 12 bot) ==
+[hiero-sdk-js] (watchlist)
+  #4897 test: add unit tests for TokenKeyValidation  [by ayushkrsingh946; 3 comments]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4897
+    > ## Problem `TokenKeyValidation` (`src/token/TokenKeyValidation.js`) had no dedicated unit test file, leaving `toString()` (including unknown code handling) and `_fromCode()` error handling untested. ## Changes - Added `test/unit/TokenKeyValidation.js` with 6 unit tests covering: - `toString()` for `…
+  #4896 test: cover TransactionId.compare() and its two error paths  [by etolip; 2 comments]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4896
+    > **Description**: Add unit tests covering `TransactionId.compare()` and the missing-field error paths in `toString()` and `_fromProtobuf()`. * Add `describe("compare()", ...)` block with tests for equal IDs, account ID precedence, and valid start ordering * Add test for `toString()` throwing when `ac…
+  #4883 fix: match the CLPR Mirror Node lookup contract  [by ddeskov-limechain; labels: PR: ready for review 👀; 2 comments]
+    https://github.com/hiero-ledger/hiero-sdk-js/pull/4883
+    > ## Summary Send bare hex IDs in the CLPR Channel and Connector lookups. Treat a matching Connector with `deleted: true` as `CLPR_CONNECTOR_NOT_FOUND`. ## Evidence - The merged Mirror endpoints use bare IDs and report Connector deletion on the returned row. [Channel API](https://github.com/hiero-ledg…
+[hiero-sdk-python] (watchlist)
+  #2814 feat(account): add PublicKey.verify_transaction and AccountInfoFlow  [by anchit-goel; labels: skill: intermediate, scope: DLT, status: update branch, python, queue:junior-committer, open to community review, approved; 8 comments]
+    https://github.com/hiero-ledger/hiero-sdk-python/pull/2814
+    > **Description**: Add `PublicKey.verify_transaction` and `AccountInfoFlow` to support verifying raw message signatures and frozen transaction signatures against a public key or an account's on-ledger key. * Add `PublicKey.verify_transaction` to verify every signable body of a frozen transaction again…
+[solo] (watchlist)
+  #6514 fix: validate block node versions for TSS-enabled networks  [by jan-milenkov; labels: P1, PR: Needs Approval; 4 comments]
+    https://github.com/hiero-ledger/solo/pull/6514
+    > ## Description Reject incompatible Block Node prereleases on TSS-enabled networks. Explain when operators need to reset persisted TSS data during redeployment. Related to #6241.
+  #6504 feat: add the mirror-node lane  [by Ivo-Yankov; labels: P1, PR: Needs Approval; 6 comments]
+    https://github.com/hiero-ledger/solo/pull/6504
+    > ## Description This pull request changes the following: * **TCK kit: new `mirror-node` lane.** The candidate is a Mirror Node build, given as `--candidate-version`, `--candidate-image` (a prefix), `--candidate-archive` and `--candidate-chart-dir`. Solo deploys it with a consensus node and the Explor…
+  #6453 feat: add a migration framework for Helm chart upgrade  [by Ivo-Yankov; labels: P1, PR: Needs Approval; 4 comments]
+    https://github.com/hiero-ledger/solo/pull/6453
+    > ## Description This pull request adds a migration framework for Helm chart upgrades (#2522). It contains no concrete migrations. The mirror node values rewrite from #6414 (now merged) is a candidate to become the first one. This pull request changes the following: * Adds a `ChartMigration` interface…
+[hiero-mirror-node] (watchlist)
+  #14895 Deploy v0.169.0-rc2 to perf  [by xin-hedera; labels: deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14895
+    > **Description**: This PR deploys v0.169.0-rc2 to perf **Related issue(s)**: Fixes # **Notes for reviewer**: **Checklist** - [ ] Documented (Code comments, README, etc.) - [ ] Tested (unit, integration, etc.)
+  #14894 Deploy v0.169.0-rc2 to staging  [by xin-hedera; labels: deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14894
+    > **Description**: This PR deploys v0.169.0-rc2 to staging. **Related issue(s)**: Fixes # **Notes for reviewer**: **Checklist** - [ ] Documented (Code comments, README, etc.) - [ ] Tested (unit, integration, etc.)
+  #14893 Fix CLPR schema revision failing on temp table type dependencies (cherry-pick)  [by jnels124; labels: bug, importer]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14893
+    > (cherry picked from commit 1e05ac895c259b861aab35b0b7c8f98303e6b927)
+  #14892 Fix CLPR schema revision failing on temp table type dependencies  [by jnels124; labels: bug, importer]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14892
+    > - Replace `V1.133.1` / `V2.38.1` with `V1.133.2` / `V2.38.2` - Drop the CLPR temp tables first, since they depend on the enum types the revision drops, which made the migration fail on databases already at 0.168.0 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  #14891 Move previewnet to C4D/N4 with Hyperdisk storage  [by nirbosl; labels: deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14891
+    > **Description**: - Move `previewnet` to C4D/N4 with Hyperdisk storage **Related issue(s)**: - #14599 **Notes for reviewer**: Do NOT merge after approval, I need to time it correctly after the Terraform operations. **Checklist** - Tested and verified in #14418
+  #14890 Bump versions for v0.170.0-SNAPSHOT  [by hedera-github-bot; labels: dependencies]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14890
+    > Bump versions for v0.170.0-SNAPSHOT
+  #14888 Move staging-lg to C4D/N4 with Hyperdisk storage  [by nirbosl; labels: ops, deploy]
+    https://github.com/hiero-ledger/hiero-mirror-node/pull/14888
+    > **Description**: - Move `staging-lg` to C4D/N4 with Hyperdisk storage **Related issue(s)**: - #14599 **Notes for reviewer**: Do NOT merge after approval, I need to time it correctly after the Terraform operations. **Checklist** - Tested and verified in #14418
+[hiero-block-node] (watchlist)
+  #4172 feat: Create a Dedicated Ring Buffer for Verified Blocks  [by ata-nas; labels: New Feature, Messaging Facility; 1 comments]
+    https://github.com/hiero-ledger/hiero-block-node/pull/4172
+    > * Add `VerifiedBlockEvent` and `VerifiedBlockHandler` to the messaging SPI * a block that passed verification travels with its bytes on a new verified block ring, only to registered handlers * Change `VerificationNotification` to carry failures only * no block bytes, hash or success flag, delivered …
+[hiero-consensus-node] (other)
+  #28766 fix: 28765: Improve merkle states synchronization in VirtualMapStateImpl  [by artemananiev; labels: Platform; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28766
+    > Fixes: https://github.com/hiero-ledger/hiero-consensus-node/issues/28765 Signed-off-by: Artem Ananev <artem.ananev@hashgraph.com> Contributed-by: Jasp…
+  #28745 fix: 28742 Release BlockProvenStateAccessor reservations on reconnect  [by imalygin; 5 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28745
+    > ## Problem `BlockProvenStateAccessor` evicts its cached states only when a newer state is hashed. A node stops handling rounds when it falls behind, s…
+  #28739 test: update CITR with latest tested MN/BN/Solo/NLG (#28430)  [by alex-kuzmin-hg; 4 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28739
+    > **Description**: **Related issue(s)**: Fixes #28430 **Notes for reviewer**: **Checklist** - [ X] Documented (Code comments, README, etc.) - [ X] Teste…
+  #28732 chore: Remove consensus dependencies from `consensus-transaction-handling`  [by poulok; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28732
+    > **Description**: WIP **Related issue(s)**: Fixes #28690
+  #28731 fix: drop the oldest file when the base logger rolls log files  [by timo0; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28731
+    > - When all rolled files exist, the oldest one is dropped and the others move down by one index. Before, every roll overwrote the same file. - A failed…
+  #28726 fix: 28724: VirtualMapReadableQueueState throws NPE if the queue state is not initialized  [by artemananiev; labels: Platform; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28726
+    > Fixes: https://github.com/hiero-ledger/hiero-consensus-node/issues/28724 Signed-off-by: Artem Ananev <artem.ananev@hashgraph.com> Contributed-by: Jasp…
+  #28722 perf: 28721: Minor virtual node cache optimization for hot keys  [by artemananiev; labels: Performance, Platform Virtual Map, Platform; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28722
+    > Fix summary: * `VirtualNodeCache.putLeaf()` is updated to check if there is already a mutation for the given path (and for the given key) in the curre…
+  #28714 chore: 28713: Improve docs and tests for disabled health monitor  [by artemananiev; labels: Platform; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28714
+    > Fix summary: * Improves documentation for `platform.wiring.healthMonitorEnabled` config * Added a few new tests * Skipped creating the health monitor …
+  #28703 fix: drop CLPR endpoint publications with a port outside 1..65535  [by JivkoKelchev; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28703
+    > ## Description A node could publish its CLPR endpoint with any `uint32` port, including 0 or values above 65535. The publication reached the manifest …
+  #28701 chore: Remove dependency on javapoet  [by abies; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28701
+    > **Description**: Remove dependency on javapoet library. **Related issue(s)**: Fixes #28693 **Checklist** - [ ] Documented (Code comments, README, etc.…
+  #28699 chore: make HandleOutput's record source a LegacyListRecordSource  [by AlexKehayov; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28699
+    > **Description**: `HandleOutput.singleTransactionRecords()` returns the legacy records when `recordSource` is a `LegacyListRecordSource`, and otherwise…
+  #28696 fix: reject CLPR bundles that carry no new messages  [by JivkoKelchev; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28696
+    > ## Description A bundle whose messages the channel had already received counted as progress. Two things followed: - A node submitted it and paid fees,…
+  #28687 feat: 28322 Use varints for paths and message lengths in reconnect  [by imalygin; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28687
+    > **Description**: Reconnect messages now encode node paths and frame lengths as varints instead of fixed-size fields, and drop protobuf field tags. Pat…
+  #28670 chore: Timeout if gossip is held on the other side after we have already finished it  [by abies; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28670
+    > **Description**: After our side sends END_OF_CONVERSATION, the RPC read loop in RpcPeerProtocol has no time limit. A peer that keeps the connection bu…
+  #28668 chore: Recheck gossip pause after acquiring the permit  [by abies; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28668
+    > **Description**: When gossip is paused due to reconnect, there is a chance that permit is taken and then we miss the the pause. Normally it is not an …
+  #28666 chore: Retry DNS errors on connection  [by abies; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28666
+    > **Description**: Some DNS failures can be transient, retry connection in such case with a proper retry delay. **Related issue(s)**: Fixes #28665 **Che…
+  #28659 chore: Move creation of the PCES Module to `consensus-main`  [by poulok; 3 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28659
+    > **Description**: Moves the creation of the PCES module to the `consensus-main` module as it should be in the new architecture. It also removed the abi…
+  #28579 chore: Cleanups after multiple Falcon network changes  [by abies; 4 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28579
+    > **Description**: Assorted fixes. Please review them commit by commit, each of them addresses one issue. * SimulatedNetworkConnectivity - use stream in…
+  #28534 fix: allow Ethereal transactions to create empty contracts  [by stoyanov-st; 4 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28534
+    > **Description**: An Ethereum contract creation with no `to` address and empty `initcode` now succeeds and creates an empty contract, as on Ethereum. *…
+  #28503 fix(contracts): enforce effective transaction gas limits  [by viniciusjssouza; 4 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28503
+    > ### Description: CLPR applies two gas limits to calls into smart contracts: - `clpr.verifierGasLimit` (network property in `ClprConfig`): gas for the …
+  #28440 fix: Allow SELFDESTRUCT to self when no HBAR would be burned  [by stoyanov-st; 6 comments]
+    https://github.com/hiero-ledger/hiero-consensus-node/pull/28440
+    > **Description**: fix: 28369: Allow SELFDESTRUCT to self when no hbar would be burned With EIP-6780 semantics, a contract that named itself as the SELF…
+[hiero-mirror-node-explorer] (other)
+  #2941 chore: add interface definitions related to CLPR channels endpoint  [by svienot; 1 comments]
+    https://github.com/hiero-ledger/hiero-mirror-node-explorer/pull/2941
+    > **Description**: Add definitions for `ClprChannelsResponse` and underlying interfaces.
+  #2940 chore: removing unnecessary  npm-run-all dependency  [by ericleponner; 1 comments]
+    https://github.com/hiero-ledger/hiero-mirror-node-explorer/pull/2940
+    > **Description**: Changes below remove unnecessary `npm-run-all` dependency. **Checklist** - [ ] Documented (Code comments, README, etc.) - [x] Tested …
+  #2939 chore: include steven-sheehy in MAINTAINERS.md  [by svienot; 1 comments]
+    https://github.com/hiero-ledger/hiero-mirror-node-explorer/pull/2939
+    > **Description**: Add Steven Sheehy to the list of active maintainers.
+  #2938 chore: update dependency overrides  [by svienot; 1 comments]
+    https://github.com/hiero-ledger/hiero-mirror-node-explorer/pull/2938
+    > **Description**: Update dependency overrides for protobufjs, ws, minimatch, and glob.
+
+== CLOSED ISSUES (24 human, 0 bot) ==
+[hiero-sdk-js] (watchlist)
+  + 2 good-first-issue/beginner items: #4893 [Good First Issue]: Add unit tests for TokenKeyValidation; #4890 [Good First Issue]: Test TransactionId.compare() and the two error paths of TransactionId
+[hiero-sdk-python] (watchlist)
+  #2786 Add AccountInfoFlow to verify signatures against an account's key  [by danielmarv; labels: skill: intermediate, scope: DLT, python, approved; 11 comments]
+    https://github.com/hiero-ledger/hiero-sdk-python/issues/2786
+[solo] (watchlist)
+  #6395 Implement the TCK mirror-node lane and its hiero-mirror-node caller workflow  [by jan-milenkov; labels: P1, Blocked; 1 comments]
+    https://github.com/hiero-ledger/solo/issues/6395
+  #2522 Design/Build a migration framework for upgrading our Solo Helm charts  [by jeromy-cannon; labels: P1; 1 comments]
+    https://github.com/hiero-ledger/solo/issues/2522
+[hiero-block-node] (watchlist)
+  #3613 Create a Dedicated Ring Buffer for Verified Blocks  [by berryware; labels: Improvement, java, Phase 3, Block Node; 2 comments]
+    https://github.com/hiero-ledger/hiero-block-node/issues/3613
+[hiero-consensus-node] (other)
+  #28765 Improve merkle states synchronization in VirtualMapStateImpl  [by artemananiev; labels: Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28765
+  #28742 `BlockProvenStateAccessor` keeps the pre-reconnect state alive, so its MerkleDB indexes stay in memory  [by imalygin; labels: Performance, Platform Reconnect, Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28742
+  #28724 VirtualMapReadableQueueState throws NPE if the queue state is not initialized  [by artemananiev; labels: P3, Bug, Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28724
+  #28721 Minor virtual node cache optimization for hot keys  [by artemananiev; labels: Performance, Platform Virtual Map, Platform]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28721
+  #28713 Improve docs and tests for disabled health monitor  [by artemananiev; labels: Tech Debt Reduced, Platform, Observability]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28713
+  #28700 Fix file rolling stops cycling  [by timo0]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28700
+  #28693 Remove dependency on javapoet  [by abies]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28693
+  #28690 Remove consensus layer dependencies from `consensus-transaction-handling`  [by poulok]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28690
+  #28683 Remove consensus layer dependencies from `consensus-iss-detection`  [by poulok]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28683
+  #28669 Possible lock from blocked TPC connection in gossip  [by abies]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28669
+  #28667 Race condition when pausing the gossip  [by abies]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28667
+  #28665 Survive transient DNS errors while resolving connections  [by abies]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28665
+  #28651 Move creation of the PCES Module to the `ConsensusLayerFactory`  [by poulok]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28651
+  #28470 fix(clpr): cap CLPR gas at the EVM's effective gas limit, not contracts.maxGasPerTransaction  [by viniciusjssouza; labels: P3, Bug]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28470
+  #28430 To update CITR with latest stable Solo/BN/Relay/MN ...  [by alex-kuzmin-hg]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28430
+  #28369 SELFDESTRUCT to self halts for an account that is not deleted  [by stoyanov-st; labels: Bug, Hedera Smart Contract Service]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28369
+  #28322 Use varints for paths and message lengths in the reconnect pull protocol  [by imalygin]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28322
+  #28089 Small cleanups after SimulatedNetwork changes  [by abies]
+    https://github.com/hiero-ledger/hiero-consensus-node/issues/28089
+
+== ONGOING DISCUSSIONS (older items updated in window) ==
+[hiero-improvement-proposals]
+  #1594 HIP-1594: Post-Quantum Keys for Accounts, Tokens and Topics  [by akdev; 1 comments]
+    https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594
+
+== DISCUSSIONS (GitHub Discussions created or updated in window: 0) ==
+
+== FOCUS REPO: hiero-sdk-js ==
+(Links: https://github.com/hiero-ledger/hiero-sdk-js/issues/<number> works for issues and PRs.)
+
+-- Open PRs: 12 human, 1 bot --
+  #4903 test: cover EcdsaPublicKey parsing and ECDSA recovery IDs  [REVIEW_REQUIRED; by akysil; opened 0d ago; idle 0d; +93/-0]
+  #4902 feat: add ScheduleId.equals()  [REVIEW_REQUIRED; by akysil; opened 0d ago; idle 0d; +39/-0]
+  #4901 feat: add FileId.equals()  [REVIEW_REQUIRED; by akysil; opened 0d ago; idle 0d; +37/-0]
+  #4899 chore(release): v2.92.0-beta.1  [DRAFT; by ddeskov-limechain; opened 0d ago; idle 0d; +22/-7]
+  #4900 test: add unit tests for TokenKeyValidation  [REVIEW_REQUIRED; by harshthite593-cell; opened 0d ago; idle 0d; +40/-0]
+  #4894 feat: add TopicId.equals()  [REVIEW_REQUIRED; by kgaries-hue; opened 3d ago; idle 0d; +212/-134; labels: PR: unresolved comments]
+  #4851 fix: let ContractId.equals() match IDs without an EVM address  [REVIEW_REQUIRED; by breachato; opened 10d ago; idle 5d; +49/-1; labels: PR: unresolved comments]
+  #4841 fix: reject key aliases in aliasToEvmAddress  [REVIEW_REQUIRED; by amalsaidov; opened 12d ago; idle 11d; +23/-2; labels: PR: unresolved comments]
+  #4663 feat: add signature-independent whole-transaction body hashing  [DRAFT; by ddeskov-limechain; opened 41d ago; idle 25d; +2430/-37]
+  #3027 feat: update module resolution to node16  [DRAFT; by ivaylonikolov7; opened 617d ago; idle 31d; +65/-61; labels: v3]
+  #3642 feat: HIP-1340  [DRAFT; by ivaylonikolov7; opened 330d ago; idle 31d; +4054/-4360; labels: blocked]
+  #4344 ci: harden workflow token permissions and pin tck base images  [REVIEW_REQUIRED; by mgarbs; opened 109d ago; idle 42d; +15/-7; labels: PR: unresolved comments]
+
+-- Open issues: 37 total; 31 active in the last 30 days (listed), 6 older --
+  #4630 Add a lean entry point that lets apps register only the SDK classes they use  [UNASSIGNED; labels: enhancement; 11 comments; updated 0d ago; opened 49d ago]
+  #4869 [Intermediate]: Test PrivateKey.getRecoveryId() in the cryptography package  [achintya2k5; labels: intermediate; 4 comments; updated 0d ago; opened 3d ago]
+  #4872 [Good First Issue]: Test EcdsaPublicKey parsing and ECDSA recovery IDs in the cryptography package  [akysil; labels: Good First Issue; 1 comments; updated 0d ago; opened 3d ago]
+  #4863 [Good First Issue]: Add FileId.equals() to compare two file IDs  [akysil; labels: Good First Issue; 3 comments; updated 0d ago; opened 3d ago]
+  #4865 [Good First Issue]: Add ScheduleId.equals() to compare two schedule IDs  [akysil; labels: Good First Issue; 1 comments; updated 0d ago; opened 3d ago]
+  #4886 [Good First Issue]: Make the require* and convert* tests in test/unit/util.js fail when no error is thrown  [UNASSIGNED; labels: Good First Issue; 2 comments; updated 0d ago; opened 3d ago]
+  #4856 Browser build: `sha384.browser.js` uses `window.crypto`, so transactions fail after submission in Web Workers and Cloudflare Workers  [UNASSIGNED; 2 comments; updated 1d ago; opened 8d ago]
+  #4898 EIP-7702 `toBytes()` keeps leading zero bytes in authorization `r`/`s`  [UNASSIGNED; 1 comments; updated 1d ago; opened 1d ago]
+  #1642 Support v2 keystores  [UNASSIGNED; labels: enhancement; 1 comments; updated 1d ago; opened 1285d ago]
+  #4884 [Good First Issue]: Remove src/array.js: its arrayEqual() is a duplicate and its arrayStartsWith() is unused  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 2d ago; opened 3d ago]
+  #4888 [Good First Issue]: Add unit tests for NodeAddress and NodeAddressBook  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 2d ago; opened 3d ago]
+  #4889 [Good First Issue]: Test Timestamp.compare() and Timestamp.fromDate() with a Date, a string and a wrong type  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 3d ago; opened 3d ago]
+  #4864 [Good First Issue]: Add TopicId.equals() to compare two topic IDs  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 3d ago; opened 3d ago]
+  #4885 [Good First Issue]: Fix the Hbar "contains decimals" test: three of its five inputs never throw  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 3d ago; opened 3d ago]
+  #4887 [Good First Issue]: Make the two setMessage() error tests of TopicMessageSubmitTransaction fail when no error is thrown  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 3d ago; opened 3d ago]
+  #4892 [Good First Issue]: Stop using the deprecated AccountBalanceQuery in the examples of the Hiero migration guide  [UNASSIGNED; labels: documentation, Good First Issue, Non-Code; 1 comments; updated 3d ago; opened 3d ago]
+  #4891 [Good First Issue]: Add unit tests for KeyList  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 3d ago; opened 3d ago]
+  #4867 [Good First Issue]: Add NftId.equals() to compare two NFT IDs  [UNASSIGNED; labels: Good First Issue; 1 comments; updated 3d ago; opened 3d ago]
+  #4871 [Intermediate]: Test PublicKey.verifyTransaction() in the cryptography package  [UNASSIGNED; labels: intermediate; 1 comments; updated 3d ago; opened 3d ago]
+  #4861 epic: bring the cryptography package's test coverage to 90%  [UNASSIGNED; labels: Epic; 0 comments; updated 3d ago; opened 3d ago]
+  #3001 [Intermediate]: Add Expo Environment Test Coverage  [UNASSIGNED; labels: enhancement, intermediate; 3 comments; updated 3d ago; opened 623d ago]
+  #4105 Support gRPC-Web and Custom Auth Headers in Client for Hashsphere  [UNASSIGNED; 2 comments; updated 3d ago; opened 199d ago]
+  #4848 [Good First Issue]: Fix ContractId.equals() returning false for two equal IDs  [breachato; labels: bug, Good First Issue; 2 comments; updated 10d ago; opened 10d ago]
+  #4846 [Good First Issue]: Remove 15 unused eslint-disable comments from the unit tests  [aryanitt; labels: Good First Issue; 2 comments; updated 10d ago; opened 10d ago]
+  #4816 Slack notifications fail when a title or comment has a quote or backslash  [UNASSIGNED; 2 comments; updated 12d ago; opened 19d ago]
+  #4515 Flaky integration test: HIP-1300 oversize transaction hangs until the 120 s timeout in the chromium suite  [Jexsie; labels: bug, intermediate; 3 comments; updated 14d ago; opened 61d ago]
+  #4815 Deprecated PrivateKey.fromMnemonic() always throws "Mnemonic not found in cache"  [UNASSIGNED; 1 comments; updated 19d ago; opened 19d ago]
+  #4722 Deprecate @hashgraph/sdk on npm so coding agents install @hiero-ledger/sdk  [UNASSIGNED; 3 comments; updated 20d ago; opened 38d ago]
+  #4741 Align CLPR implementation with Phase 2 contracts and add Mirror Node lookups  [ddeskov-limechain; 0 comments; updated 20d ago; opened 34d ago]
+  #4578 Implement HIP-1535: CLPR  [ddeskov-limechain; 2 comments; updated 20d ago; opened 53d ago]
+  #4373 fix: emit Long declarations compatible with Node module resolution  [UNASSIGNED; 2 comments; updated 24d ago; opened 87d ago]
+  Older open issues: 6 (0 unassigned). Top labels: enhancement 2, p2 1, blocked 1, github_actions 1
+
+-- Recently merged (last 20, bots and dependency bumps removed) --
+  #4897 test: add unit tests for TokenKeyValidation  [2026-12-14; by ayushkrsingh946]
+  #4896 test: cover TransactionId.compare() and its two error paths  [2026-12-14; by etolip]
+  #4883 fix: match the CLPR Mirror Node lookup contract  [2026-12-14; by ddeskov-limechain]
+  #4882 feat: add TokenId.equals()  [2026-12-11; by saurabhbhoir456]
+  #4881 chore: type the ASN1Decoder results instead of any  [2026-12-11; by aryanitt]
+  #4880 test: cover Ed25519 key parsing in the cryptography package  [2026-12-11; by saurabhbhoir456]
+  #4879 refactor: use GrpcStatus constants instead of numeric codes in TopicMessageQuery  [2026-12-11; by saurabhbhoir456]
+  #4878 test: cover the PublicKey factories and byte conversions in the cryptography package  [2026-12-11; by saurabhbhoir456]
+  #4877 test: cover PrivateKey async generation and isDerivable()  [2026-12-11; by saurabhbhoir456]
+  #4876 test(cryptography): make the Mnemonic checksum test fail when no error is thrown  [2026-12-11; by saurabhbhoir456]
+  #4875 refactor(cryptography): remove unused hexZeroPadded and getFullPublicKey  [2026-12-11; by saurabhbhoir456]
+  #4857 fix: keep pre and build in SemanticVersion and add toString()  [2026-12-07; by devxsubh]
+  #4855 test: fix spelling mistakes in test names and comments  [2026-12-07; by guestgituser67]
+  #4853 docs: fix the broken Solo guide links and outdated setup notes  [2026-12-07; by kutluhaneth46]
+  #4849 feat(tck): support the mirrorNodeRestUrl setup parameter  [2026-12-07; by danielmarv]
+  #4838 fix: keep topicRunningHashVersion and blockNumber in TransactionReceipt  [2026-12-02; by devxsubh]
+  #4835 fix: report the missing storage_slot in EvmHookStorageSlot._fromProtobuf() error  [2026-12-02; by Kare100]
+  #4831 feat: export BadEntityIdError from the SDK entry point  [2026-11-30; by Vineet-Tripathi21]
+  #4830 fix: return the stored callback from Cache.mnemonicFromString  [2026-11-30; by Medhansh-741]
+  #4829 test: fix vacuous FeeData assertions  [2026-11-27; by Medhansh-741]
+
+== FOCUS REPO: hiero-sdk-tck ==
+(Links: https://github.com/hiero-ledger/hiero-sdk-tck/issues/<number> works for issues and PRs.)
+
+-- Open PRs: 17 human, 1 bot --
+  #924 test: add CLPR query specs and fixtures for TCK #784  [NO_REVIEW_DECISION; by ddeskov-limechain; opened 5d ago; idle 3d; +908/-0; labels: PR: Ready for Review 👀]
+  #650 feat: add HIP-1313 high-volume tests to AccountCreateTransaction  [CHANGES_REQUESTED; by mariodimitrovv; opened 207d ago; idle 3d; +143/-3; labels: PR: Ready for Review 👀]
+  #865 docs: propose offline transaction body hash conformance  [DRAFT; by ddeskov-limechain; opened 41d ago; idle 4d; +98/-0; labels: PR: Unresolved Comments]
+  #644 chore: refactor `ConsensusInfoClient` to support multiple networks  [REVIEW_REQUIRED; by MonaaEid; opened 228d ago; idle 4d; +84/-22; labels: PR: Unresolved Comments]
+  #921 fix: query allowances by owner in spender-side allowance checks  [CHANGES_REQUESTED; by adityamukesh; opened 11d ago; idle 4d; +96/-13]
+  #919 docs: document the setOperator JSON-RPC method  [CHANGES_REQUESTED; by adityamukesh; opened 11d ago; idle 4d; +70/-0]
+  #858 feat: publish the TCK as a CLI package on npm  [CHANGES_REQUESTED; by Jexsie; opened 42d ago; idle 5d; +1035/-27]
+  #899 docs: reconcile MirrorNodeTokenBalanceQuery with the merged mirror REST contract  [CHANGES_REQUESTED; by Jexsie; opened 19d ago; idle 5d; +24/-7]
+  #913 feat: add a scripted mock mirror REST endpoint for HTTP transport tests  [CHANGES_REQUESTED; by danielmarv; opened 14d ago; idle 7d; +336/-1; labels: PR: Unresolved Comments]
+  #909 fix(tck): align ContractCallQuery response specification  [CHANGES_REQUESTED; by mayanksinha17; opened 16d ago; idle 14d; +48/-59]
+  #872 fix: compare rsaPublicKey in AddressBookQuery test #22  [APPROVED; by Fantomasa; opened 40d ago; idle 21d; +21/-12]
+  #657 feat: add HIP-1261 FeeEstimateQuery tests  [REVIEW_REQUIRED; by ddeskov-limechain; opened 154d ago; idle 21d; +866/-3; labels: PR: Unresolved Comments]
+  #880 fix: compare token info metadata with its configured value  [REVIEW_REQUIRED; by ddeskov-limechain; opened 40d ago; idle 21d; +7/-8]
+  #622 chore: audit repo  [REVIEW_REQUIRED; by PavelSBorisov; opened 294d ago; idle 31d; +44/-2]
+  #635 fix: TCK C++ Server init  [DRAFT; by gsstoykov; opened 256d ago; idle 31d; +2/-1]
+  #706 feat: python compatibility  [CHANGES_REQUESTED; by exploreriii; opened 110d ago; idle 31d; +234/-1; labels: PR: Unresolved Comments, PR: Merge conflicts]
+  #682 feat: Add Hip Tracking  [DRAFT; by aceppaluni; opened 127d ago; idle 55d; +1021/-117; labels: PR: Unresolved Comments]
+
+-- Open issues: 135 total; 17 active in the last 30 days (listed), 118 older --
+  #700 Spec docs contradict their implemented tests: deleted-topic TopicInfo and deleted-file FileContents  [UNASSIGNED; 1 comments; updated 7d ago; opened 111d ago]
+  #923 Investigate intermittent DUPLICATE_TRANSACTION in Java compatibility CI  [UNASSIGNED; 0 comments; updated 7d ago; opened 7d ago]
+  #730 Replace running on ubuntu latest runners with self-hosted runners  [UNASSIGNED; 3 comments; updated 7d ago; opened 75d ago]
+  #717 Add a controllable mock mirror REST endpoint for HTTP transport tests  [danielmarv; 6 comments; updated 10d ago; opened 81d ago]
+  #736 Publish the TCK as a versioned CLI package on npm (@hiero-ledger/sdk-tck)  [Jexsie; labels: enhancement; 4 comments; updated 13d ago; opened 68d ago]
+  #866 Add offline conformance tests for whole-transaction body hashing  [UNASSIGNED; 2 comments; updated 14d ago; opened 41d ago]
+  #697 Spender-side allowance polls  [adityamukesh; 2 comments; updated 14d ago; opened 111d ago]
+  #600 Add documentation for `setOperator` JSON-RPC endpoint  [adityamukesh; labels: documentation; 2 comments; updated 14d ago; opened 338d ago]
+  #784 Add HIP-1535 CLPR compatibility coverage  [Fantomasa; 0 comments; updated 20d ago; opened 53d ago]
+  #601 `gas` parameter type mismatch in Contract Service  [UNASSIGNED; labels: documentation; 4 comments; updated 21d ago; opened 338d ago]
+  #695 assert.fail inside the try  [akshat-lakhera; 2 comments; updated 21d ago; opened 111d ago]
+  #713 Fix the ContractCallQuery test specification  [mayanksinha17; 3 comments; updated 27d ago; opened 90d ago]
+  #771 Proposal: Design of the Hiero TCK GitHub Action  [ddeskov-limechain; 8 comments; updated 27d ago; opened 56d ago]
+  #716 Align getMirrorNodeTokenBalance with the final token balance contract  [Jexsie; 2 comments; updated 27d ago; opened 81d ago]
+  #696 verifyApprovedForAllAllowance ignores approved_for_all  [armnkumar321-spec; 2 comments; updated 27d ago; opened 111d ago]
+  #694 Non-arrow retryOnError callbacks never return their promise — assertions can't fail their test  [armnkumar321-spec; 2 comments; updated 27d ago; opened 111d ago]
+  #647 Add TCK tests for HIP-1261 FeeEstimateQuery  [ddeskov-limechain; labels: enhancement; milestone: v0.12.0; 0 comments; updated 27d ago; opened 214d ago]
+  Older open issues: 118 (99 unassigned). Top labels: Epic 19, enhancement 14, github_actions 5, documentation 2, P2 1, Bug 1, Question 1, help wanted 1
+  Milestones: v0.12.0 (3 open)
+
+-- Recently merged (last 20, bots and dependency bumps removed) --
+  #920 docs: explain why an empty topic message fails with an SDK internal error  [2026-12-09; by adityamukesh]
+  #918 fix: compare mirror schedule public_key_prefix in verifySignatureNotAdded  [2026-12-07; by akshat-lakhera]
+  #917 docs: align ContractByteCodeQuery method name with driver  [2026-12-07; by akshat-lakhera]
+  #908 fix(ci): select a consensus version published for Solo  [2026-12-01; by ddeskov-limechain]
+  #898 test: move assert.fail outside try in test-contract-delete-transaction  [2026-12-07; by akshat-lakhera]
+  #897 chore: keep Dependabot off @types/node majors above Node 22  [2026-11-30; by Fantomasa]
+  #894 docs: align ContractCreateTransaction parameters and example with driver  [2026-11-20; by akshat-lakhera]
+  #893 fix: update broken and outdated links in docs, README and mirror-node.yaml  [2026-11-20; by danielmarv]
+  #885 fix: validate mirror token balances for zero expectations (#855)  [2026-11-05; by ddeskov-limechain]
+  #884 fix: validate mirror token balances for zero expectations (#848-#854)  [2026-11-05; by ddeskov-limechain]
+  #883 fix: validate mirror token balances for zero expectations (#841-#847)  [2026-11-05; by ddeskov-limechain]
+  #882 fix: validate mirror token balances for zero expectations (#835-#840)  [2026-11-05; by ddeskov-limechain]
+  #881 fix: TokenAirdropTransaction / AddTokenTransfer #15 - validate zero mirror balance  [2026-11-20; by ddeskov-limechain]
+  #879 fix: validate account info public key aliases unconditionally  [2026-11-06; by ddeskov-limechain]
+  #878 fix: require address book account ID reference comparisons  [2026-11-06; by ddeskov-limechain]
+  #877 fix: compare nodeCertHash in AddressBookQuery test #24  [2026-11-19; by Fantomasa]
+  #876 fix: check an unset description in AddressBookQuery test #27  [2026-11-05; by Fantomasa]
+  #875 fix: compare description in AddressBookQuery test #26  [2026-11-05; by Fantomasa]
+  #874 fix: check an unset nodeCertHash in AddressBookQuery test #25  [2026-11-05; by Fantomasa]
+  #873 fix: check an unset rsaPublicKey in AddressBookQuery test #23  [2026-11-05; by Fantomasa]
+
+== FOCUS REPO: hiero-sdk-java ==
+(Links: https://github.com/hiero-ledger/hiero-sdk-java/issues/<number> works for issues and PRs.)
+
+-- Open PRs: 10 human, 9 bot --
+  #3116 feat: complete Java CLPR v0.2 SDK and Mirror lookups  [REVIEW_REQUIRED; by DESKICH; opened 4d ago; idle 3d; +9569/-143]
+  #3058 fix: Resolve client shard/realm ids from the network map  [REVIEW_REQUIRED; by manishdait; opened 32d ago; idle 6d; +176/-38]
+  #3106 feat(tck): support the mirrorNodeRestUrl setup parameter  [REVIEW_REQUIRED; by danielmarv; opened 10d ago; idle 10d; +357/-5]
+  #3083 feat: WIP CLPR  [DRAFT; by mustafauzunn; opened 24d ago; idle 24d; +9591/-53]
+  #3041 feat: add signature-independent whole-transaction body hashing  [DRAFT; by ddeskov-limechain; opened 41d ago; idle 25d; +2570/-60]
+  #3046 fix(tck): return nodeCertHash as the 96-character hash  [REVIEW_REQUIRED; by ddeskov-limechain; opened 38d ago; idle 34d; +77/-17]
+  #3048 fix(tck): return topic running hashes as hex  [REVIEW_REQUIRED; by ddeskov-limechain; opened 38d ago; idle 34d; +86/-7]
+  #2810 chore: align CODEOWNERS to shared SDK teams  [DRAFT; by ddeskov-limechain; opened 168d ago; idle 168d; +12/-12]
+  #2805 chore: update CODEOWNERS to reflect new maintainers  [REVIEW_REQUIRED; by jwagantall; opened 175d ago; idle 175d; +12/-12]
+  #2219 TCK moved to hiero namespace  [REVIEW_REQUIRED; by hendrikebbers; opened 675d ago; idle 675d; +150/-145]
+
+-- Open issues: 34 total; 5 active in the last 30 days (listed), 29 older --
+  #3105 feat(tck): support the mirrorNodeRestUrl setup parameter  [UNASSIGNED; 0 comments; updated 10d ago; opened 10d ago]
+  #2490 Publish the SDK under the Hiero namespace  [UNASSIGNED; 1 comments; updated 12d ago; opened 439d ago]
+  #3056 Align CLPR implementation plan with Phase 2 contracts and add Mirror Node lookups  [mustafauzunn; 0 comments; updated 20d ago; opened 34d ago]
+  #3012 Implement HIP-1535: CLPR  [mustafauzunn; 0 comments; updated 20d ago; opened 53d ago]
+  #3084 EthereumTransactionDataEip1559  `toBytes` ignores the access list  [manishdait; 2 comments; updated 21d ago; opened 24d ago]
+  Older open issues: 29 (9 unassigned). Top labels: enhancement 20, backlog 10, services 9, protobuf 8, p2 3, bug 2, Epic 2, github_actions 1
+
+-- Recently merged (last 20, bots and dependency bumps removed) --
+  #3107 build: disable Gradle remote cache  [2026-12-08; by jjohannes]
+  #3081 chore: keep a -SNAPSHOT version in version.txt on main between releases  [2026-11-30; by Ndacyayisenga-droid]
+  #3061 docs: Fix Javadocs return descriptions  [2026-11-16; by harithabalaji28]
+  #3057 docs: fix javadoc @return in Network  [2026-11-12; by Rajkumar2119]
+
+== FOCUS REPO: solo ==
+(Links: https://github.com/hiero-ledger/solo/issues/<number> works for issues and PRs.)
+
+-- Open PRs: 12 human, 1 bot --
+  #6242 docs: document Linux installation script  [REVIEW_REQUIRED; by mayanksinha17; opened 57d ago; idle 0d; +34/-0; labels: PR: Unresolved Comments, Stale]
+  #6516 fix: include clusters without consensus nodes in deployment operations  [REVIEW_REQUIRED; by jan-milenkov; opened 4d ago; idle 0d; +160/-53; labels: Bug, P2, PR: Needs Approval, PR: Unresolved Comments]
+  #6521 feat(tck): add the bypass audit action  [NO_REVIEW_DECISION; by Ivo-Yankov; opened 0d ago; idle 0d; +570/-12; labels: PR: Needs Approval]
+  #6513 feat add the tck kit development and nightly TCK check  [REVIEW_REQUIRED; by Ivo-Yankov; opened 7d ago; idle 0d; +267/-6; labels: PR: Ready to Merge]
+  #6518 refactor: decouple remote configuration from yargs  [DRAFT; by jan-milenkov; opened 4d ago; idle 0d; +516/-267; labels: P1, PR: Needs Approval, PR: Unresolved Comments, PR: Merge Conflicts]
+  #6509 docs: add the rollout gate for making a lane a required check  [REVIEW_REQUIRED; by Ivo-Yankov; opened 10d ago; idle 0d; +230/-6; labels: PR: Needs Approval]
+  #6479 feat: add the Windows install script and publish the Windows SEA binary  [REVIEW_REQUIRED; by jan-milenkov; opened 19d ago; idle 0d; +724/-14; labels: P1, PR: Needs Approval, PR: Unresolved Comments]
+  #6517 feat(tck): add the relay lane spec and require chart folders for relay and block node companions  [REVIEW_REQUIRED; by Ivo-Yankov; opened 4d ago; idle 0d; +1717/-214; labels: PR: Needs Approval]
+  #6450 feat: publish host-reachable consensus endpoints  [REVIEW_REQUIRED; by mayanksinha17; opened 27d ago; idle 3d; +964/-5; labels: Stale]
+  #6489 feat(tck): add the branch-companion negative controls to release verification  [APPROVED; by Ivo-Yankov; opened 14d ago; idle 3d; +85/-17]
+  #6512 feat: register module defaults as configuration sources  [APPROVED; by ddeskov-limechain; opened 7d ago; idle 6d; +170/-144]
+  #6511 refactor: move Listr defaults into the task-list module  [APPROVED; by ddeskov-limechain; opened 7d ago; idle 6d; +243/-225]
+
+-- Open issues: 106 total; 31 active in the last 30 days (listed), 75 older --
+  #1496 decouple yargs from the business layer  [jan-milenkov; labels: P1; 0 comments; updated 4d ago; opened 657d ago]
+  #6396 Implement the relay, consensus-node and block-node TCK lanes  [Ivo-Yankov; labels: P2; 0 comments; updated 4d ago; opened 39d ago]
+  #5172 migrate from the solo-charts/solo-deployment Helm Chart to a new chart that represents a single Consensus Node solo-charts/consensus-node  [UNASSIGNED; labels: P4; 0 comments; updated 4d ago; opened 146d ago]
+  #6437 fix: build cluster refs from the deployment's clusters so a cluster without consensus nodes is addressed correctly
+  [jan-milenkov; labels: Bug, P2; 0 comments; updated 4d ago; opened 31d ago]
+  #5389 Remove deprecated command init  [UNASSIGNED; labels: P2, Blocked, Tech Debt; 3 comments; updated 4d ago; opened 139d ago]
+  #6241 Block Node 0.45.0: new TSS library, CN 0.79 GA pairing and TSS data reset  [jan-milenkov; labels: P1; 0 comments; updated 5d ago; opened 59d ago]
+  #6394 Add the Solo compatibility, kit development and nightly TCK checks  [Ivo-Yankov; labels: P1; 0 comments; updated 7d ago; opened 39d ago]
+  #2102 DefaultConfigSource: Convert to abstract base class and add support for multiple implementations  [ddeskov-limechain; labels: Feature Enhancement, P1; 0 comments; updated 7d ago; opened 556d ago]
+  #6422 Nightly mirror-node-endpoints test hangs at 'Check MinIO' with no diagnostics captured
+  [UNASSIGNED; labels: Bug, P1; 1 comments; updated 9d ago; opened 33d ago]
+  #3321 Enhance Solo for multiple deployments on single machine  [UNASSIGNED; labels: P4; 0 comments; updated 10d ago; opened 311d ago]
+  #1499 decouple the Hedera SDK  [jan-milenkov; labels: P2; 0 comments; updated 10d ago; opened 657d ago]
+  #1065 when deleting a node we can't get rid of the network node's services due to the way the array is structured without redeploying the other pods/services  [UNASSIGNED; labels: P2; 0 comments; updated 10d ago; opened 713d ago]
+  #578 Get rid of `init` subcommand  [jan-milenkov; labels: P2, Blocked; 1 comments; updated 10d ago; opened 819d ago]
+  #6390 Set up the rollout prerequisites for making TCK lanes required  [Ivo-Yankov; labels: P1; 0 comments; updated 10d ago; opened 39d ago]
+  #5723 feat: add the Windows install script and publish the Windows SEA binary  [jan-milenkov; labels: P1; 0 comments; updated 11d ago; opened 130d ago]
+  #5724 feat: build macOS DMG installer
+  [Ivo-Yankov; labels: P1, Blocked; 1 comments; updated 13d ago; opened 130d ago]
+  #6392 Co-release the TCK with Solo and verify every published kit ref  [Ivo-Yankov; labels: P1; 0 comments; updated 18d ago; opened 39d ago]
+  #6388 Epic: Solo TCK implementation  [jan-milenkov; labels: P1, Epic; 1 comments; updated 18d ago; opened 39d ago]
+  #6223 Track Solo TCK design decisions, deployment blockers and CI adoption  [ddeskov-limechain; 0 comments; updated 24d ago; opened 59d ago]
+  #1577 kill the `constants.ts` and find homes for all of the constants/environment variables  [ddeskov-limechain; labels: P1; 0 comments; updated 25d ago; opened 651d ago]
+  #4493 Refactor large files and enforce a rule to keep the code clean  [UNASSIGNED; labels: P1, Tech Debt; 1 comments; updated 25d ago; opened 200d ago]
+  #2516 Enhanced Metrics and Logging Support (Mimir/Loki/Grafana/Alloy)  [UNASSIGNED; labels: P2; 2 comments; updated 26d ago; opened 481d ago]
+  #6379 Publish host-reachable consensus node endpoints in the address book for local networks  [mayanksinha17; 5 comments; updated 27d ago; opened 40d ago]
+  #1070 Turn on typescript strict mode  [UNASSIGNED; labels: P2, Tech Debt; 0 comments; updated 27d ago; opened 713d ago]
+  #2080 refactor the external database test + smoke test to be written into our E2E test harness  [UNASSIGNED; labels: Feature Enhancement, P2, Testing Improvements; 2 comments; updated 27d ago; opened 558d ago]
+  #2534 Add support for metric label configuration via CLI options/arguments  [UNASSIGNED; labels: P2; 0 comments; updated 27d ago; opened 480d ago]
+  #2535 Reintroduce support for local Mimir/Loki/Grafana/Alloy deployments in local test environments  [UNASSIGNED; labels: Blocker, P2; 0 comments; updated 27d ago; opened 480d ago]
+  #2536 Add production ready support for Mimir/Loki/Grafana/Alloy deployments for production grade networks  [UNASSIGNED; labels: P2, Blocked; 0 comments; updated 27d ago; opened 480d ago]
+  #3364 Automate performance metrics publishing to a central location  [UNASSIGNED; labels: New Feature, P2; 0 comments; updated 27d ago; opened 305d ago]
+  #5029 Initiative: add DevOps capabilities into Solo  [UNASSIGNED; labels: P2; 0 comments; updated 27d ago; opened 154d ago]
+  #2083 Configuration and Runtime State normalization and cleanup  [UNASSIGNED; labels: Feature Enhancement, P1, Epic; 0 comments; updated 27d ago; opened 558d ago]
+  Older open issues: 75 (35 unassigned). Top labels: P1 36, Blocked 29, P2 27, Epic 7, Tech Debt 6, P3 4, P4 3, Feature Enhancement 2
+
+-- Recently merged (last 20, bots and dependency bumps removed) --
+  #6514 fix: validate block node versions for TSS-enabled networks  [2026-12-14; by jan-milenkov]
+  #6508 refactor: inline component state metadata  [2026-12-07; by jan-milenkov]
+  #6506 chore: run the performance test SmartContractLoadTest at 75 TPS  [2026-12-04; by Ivo-Yankov]
+  #6504 feat: add the mirror-node lane  [2026-12-14; by Ivo-Yankov]
+  #6502 fix: give the local build example room for the CN v0.79 WRAPS proof and a compatible mirror node  [2026-12-03; by Ivo-Yankov]
+  #6498 fix: restore the ledger reset warm start, the multiple mirror nodes test and the TSS wait on dropped connections  [2026-12-02; by Ivo-Yankov]
+  #6497 chore(release): update readme and legacy versions for release 0.100.0  [2026-12-02; by Ivo-Yankov]
+  #6493 fix: raise the performance test memory threshold for the CN v0.79 matrix  [2026-12-01; by jan-milenkov]
+  #6492 fix: select the available Linux package manager  [2026-12-02; by ddeskov-limechain]
+  #6491 feat: restrict configuration keys by source  [2026-12-02; by ddeskov-limechain]
+  #6490 refactor: keep default chart repositories in ChartManager  [2026-12-02; by ddeskov-limechain]
+  #6482 feat: verify the kit in every Solo release before publishing it  [2026-11-30; by Ivo-Yankov]
+  #6481 refactor: remove the SDK client seams from the Hedera client  [2026-12-08; by JeffreyDallas]
+  #6478 fix: attribute a failed candidate deploy to the candidate  [2026-12-03; by Ivo-Yankov]
+  #6477 fix: scope mirror ingress controller to its own namespace  [2026-11-29; by Ivo-Yankov]
+  #6469 fix: raise jvm-debugger nightly test timeout to 600s  [2026-11-25; by Ivo-Yankov]
+  #6466 chore(release): update readme and legacy versions for release 0.99.0  [2026-11-24; by Ivo-Yankov]
+  #6465 feat(tck): add the branch-companion manifest  [2026-11-30; by Fantomasa]
+  #6464 fix: hash the PEM gRPC TLS certificate for grpc_certificate_hash  [2026-11-25; by Ivo-Yankov]
+  #6463 fix(block-node): set `plugins.names` to an empty string  [2026-11-24; by jan-milenkov]
+
+== FOCUS REPO: hiero-solo-action ==
+(Links: https://github.com/hiero-ledger/hiero-solo-action/issues/<number> works for issues and PRs.)
+
+-- Open PRs: 2 human, 0 bot --
+  #181 chore: bump default Solo version to 0.100.0  [REVIEW_REQUIRED; by Ndacyayisenga-droid; opened 3d ago; idle 3d; +4/-2]
+  #126 chore: audit  [CHANGES_REQUESTED; by PavelSBorisov; opened 291d ago; idle 20d; +69/-0]
+
+-- Open issues: 3 total; 0 active in the last 30 days (listed), 3 older --
+  Older open issues: 3 (0 unassigned). Top labels: help wanted 1, hacktoberfest 1, Good First Issue Candidate 1
+
+-- Recently merged (last 20, bots and dependency bumps removed) --
+  #175 feat: add shard and realm inputs for custom network IDs  [2026-11-29; by Ndacyayisenga-droid]
+  #169 feat: add enableMirrorIngress to expose the mirror node through its ingress  [2026-11-06; by Jexsie]
+  #163 chore: add Noah Tayebwa as maintainer  [2026-10-13; by Jexsie]
+  #157 refactor: move action logic into scripts and drop pre-0.44 and local support  [2026-10-07; by Ndacyayisenga-droid]
+  #151 Fix: Pin @hiero-ledger/sdk to 2.88.0 for Solo < 0.44.0  [2026-09-29; by Ndacyayisenga-droid]
+  #150 ci: add ClusterFuzzLite fuzzing  [2026-10-07; by danielmarv]
+  #145 Fix solo versions+sha, fix Solo CLI/mirror-node CI flakiness, and update runner names  [2026-10-07; by Neurone]
+  #143 ci: pin Dockerfile base images by digest and add Dependabot config  [2026-09-29; by mgarbs]
+  #141 Expose raw ED25519 private key alongside existing DER output  [2026-07-15; by Ndacyayisenga-droid]
+  #140 Add nodeVersion input for Solo CLI installation  [2026-06-13; by Jexsie]
+  #138 fix: install Helm, update Kind/K8s, and select Solo npm package by version  [2026-05-28; by Ndacyayisenga-droid]
+  #137 chore: align default localhost ports with Solo 0.63+ versions  [2026-05-28; by Ndacyayisenga-droid]
+  #134 feat: add block node support  [2026-04-28; by venilinvasilev]
+  #119 fix: Use commit hash  [2025-11-25; by gsstoykov]
+  #117 feat: forward grpc web proxy port in dual mode  [2025-11-13; by venilinvasilev]
+  #114 feat: Introduce Dual Node Mode  [2025-11-10; by gsstoykov]
+
+== FOCUS REPO: hiero-json-rpc-relay ==
+(Links: https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/<number> works for issues and PRs.)
+
+-- Open PRs: 10 human, 2 bot --
+  #6048 chore: bump Solo, consensus node, mirror node, and block node versions  [REVIEW_REQUIRED; by swirlds-automation; opened 14d ago; idle 0d; +4/-4; labels: process]
+  #6089 fix: omit zero-valued slots from `prestateTracer` diff mode `pre`  [REVIEW_REQUIRED; by ValentinVPK; opened 3d ago; idle 3d; +44/-7; labels: bug]
+  #6084 fix: build the block `prestateTracer` storage from the slots the transaction touched  [REVIEW_REQUIRED; by ValentinVPK; opened 4d ago; idle 3d; +787/-364; labels: enhancement]
+  #6066 feat: add grafana panel for MN timeouts vs CPU throttling and event loop lag  [REVIEW_REQUIRED; by tgntr; opened 10d ago; idle 10d; +125/-0; labels: enhancement]
+  #6047 ci: use standard bash syntax in workflows and scripts  [REVIEW_REQUIRED; by adityamukesh; opened 17d ago; idle 11d; +117/-117; labels: enhancement]
+  #5803 chore: align Code of Conduct reference with LFDT standard  [REVIEW_REQUIRED; by danielmarv; opened 82d ago; idle 76d; +3/-8]
+  #5687 ci: harden workflow token permissions, pin dependencies, add property-based tests  [REVIEW_REQUIRED; by mgarbs; opened 109d ago; idle 105d; +260/-10]
+  #5372 feat: automate performance testing in CI pipeline  [REVIEW_REQUIRED; by prakharsingh-74; opened 223d ago; idle 139d; +252/-4; labels: perf]
+  #5313 feat: poller service locks (#5258) [PoC]  [DRAFT; by jasuwienas; opened 237d ago; idle 178d; +97/-35; labels: enhancement]
+  #4802 Remove SERVER_PORT from configuration options  [REVIEW_REQUIRED; by Ferparishuertas; opened 334d ago; idle 315d; +0/-1]
+
+-- Open issues: 63 total; 22 active in the last 30 days (listed), 41 older --
+  #6096 NEW `eth_getBalance` answers a block number beyond the head with the current balance and caches it  [UNASSIGNED; labels: bug; 0 comments; updated 0d ago; opened 0d ago]
+  #6095 NEW `eth_getLogs` without `fromBlock`/`toBlock` is cached for the full `CACHE_TTL`  [UNASSIGNED; labels: bug; 0 comments; updated 0d ago; opened 0d ago]
+  #6094 NEW `eth_call` with a block hash fails on mainnet and testnet  [UNASSIGNED; labels: bug; 0 comments; updated 0d ago; opened 0d ago]
+  #6093 NEW `eth_getCode` returns `0x` for a block number that does not exist  [UNASSIGNED; labels: bug; 0 comments; updated 0d ago; opened 0d ago]
+  #6092 NEW `eth_getTransactionCount` at a historical block can return the current nonce  [UNASSIGNED; labels: bug; 0 comments; updated 0d ago; opened 0d ago]
+  #6091 NEW `eth_estimateGas` ignores the block parameter  [UNASSIGNED; labels: bug; 0 comments; updated 0d ago; opened 0d ago]
+  #6090 NEW [Tracking] Mirror Node backfill of the missing testnet transactions  [UNASSIGNED; 0 comments; updated 0d ago; opened 0d ago]
+  #6067 `prestateTracer` diff mode keeps zero-valued slots in `pre`  [ValentinVPK; labels: bug; milestone: 0.82.0; 0 comments; updated 3d ago; opened 10d ago]
+  #5476 Feature req: Implement `eth_simulateV1` for Hedera precompile simulation  [ValentinVPK; 2 comments; updated 3d ago; opened 186d ago]
+  #6078 Build the block `prestateTracer` storage from the touched slots instead of the whole contract storage  [ValentinVPK; labels: enhancement; milestone: 0.82.0; 0 comments; updated 3d ago; opened 5d ago]
+  #6080 [EPIC] Deprecate Worker threads  [UNASSIGNED; 0 comments; updated 4d ago; opened 4d ago]
+  #5104 [A4 EPIC] HashIo Performance Improvements  [UNASSIGNED; 0 comments; updated 4d ago; opened 270d ago]
+  #5114 [A4 EPIC] eth_call overrides  [ValentinVPK; labels: enhancement; milestone: 0.80.0; 2 comments; updated 4d ago; opened 270d ago]
+  #4191 Implement APM Integration for Node.js Performance Monitoring  [UNASSIGNED; labels: enhancement; milestone: 0.79.0; 1 comments; updated 4d ago; opened 489d ago]
+  #6079 [UBER EPIC] HIP 1485 - All pending rpc apis to be fully compatible with community tooks ( Pectra)  [UNASSIGNED; 0 comments; updated 4d ago; opened 4d ago]
+  #6077 Limit the worker pool queue and drop tasks whose request has ended  [UNASSIGNED; labels: enhancement; 0 comments; updated 5d ago; opened 5d ago]
+  #6064 Verify prestateTracer touched slots and diffMode on mainnet  [UNASSIGNED; 0 comments; updated 11d ago; opened 11d ago]
+  #6063 Verify prestateTracer touched slots and diffMode on testnet  [UNASSIGNED; 0 comments; updated 11d ago; opened 11d ago]
+  #5920 Verify eth_call state overrides on testnet  [ValentinVPK; milestone: 0.81.0; 1 comments; updated 11d ago; opened 52d ago]
+  #6034 Use standard bash syntax in CI workflows and scripts  [adityamukesh; labels: enhancement; milestone: 0.82.0; 2 comments; updated 11d ago; opened 21d ago]
+  #5087 [DESIGN] Yaml Based Configuration  [tgntr; labels: enhancement; milestone: 0.82.0; 0 comments; updated 24d ago; opened 276d ago]
+  #5127 Identify MN limit * pages possible overflows  [ValentinVPK; labels: documentation; milestone: 0.79.0; 0 comments; updated 25d ago; opened 269d ago]
+  Older open issues: 41 (31 unassigned). Top labels: enhancement 12, bug 4, github_action 3, internal 2, Epic 2, Audit 2, Tracking 1, Team Promoted 1
+  Milestones: 0.82.0 (4 open), 0.79.0 (4 open), 0.81.0 (3 open), 0.80.0 (1 open), 0.32.0 (1 open)
+
+-- Recently merged (last 20, bots and dependency bumps removed) --
+  #6088 feat: cherry-pick resolve synthetic receipts by the recorded consensus timestamp when the hash is not found to 0.83  [2026-12-11; by natanasow]
+  #6087 feat: cherry-pick  keep txpool gauges from failing the metrics scrape and add a Redis to 0.83  [2026-12-11; by natanasow]
+  #6086 feat: cherry-pick log socket-level diagnostics for each MN request that times out to 0.83  [2026-12-11; by natanasow]
+  #6085 fix: resolve synthetic receipts by the recorded consensus timestamp when the hash is not found  [2026-12-11; by ValentinVPK]
+  #6082 fix: keep txpool gauges from failing the metrics scrape and add a Redis command timeout metric  [2026-12-11; by tgntr]
+  #6075 feat: log socket-level diagnostics for each MN request that times out  [2026-12-11; by natanasow]
+  #6073 fix: slice an `eth_getLogs` address only when its logs do not fit in one page  [2026-12-11; by ValentinVPK]
+  #6072 feat: cherry-pick add `scope` label to `rpc_relay_mirror_node_logs_limiter_wait` to 0.83  [2026-12-07; by natanasow]
+  #6071 feat: add `scope` label to `rpc_relay_mirror_node_logs_limiter_wait`  [2026-12-07; by natanasow]
+  #6065 feat: cherry-pick log `INSUFFICIENT_TX_FEE` receipt as DEBUG instead of ERROR to 0.83  [2026-12-03; by natanasow]
+  #6061 feat: log `INSUFFICIENT_TX_FEE` receipt as DEBUG instead of ERROR  [2026-12-03; by natanasow]
+  #6056 chore(release): Bump versions for v0.84.0-SNAPSHOT  [2026-12-03; by swirlds-automation]
+  #6051 feat: walk each block once per pod to compute receipt cumulative gas  [2026-12-02; by tgntr]
+  #6049 fix: retry a failed log slice instead of fetching the whole range again  [2026-12-02; by ValentinVPK]
+  #6046 feat: limit concurrent `eth_getLogs` MN requests per process  [2026-12-03; by natanasow]
+  #6042 feat: cherry-pick add MN metrics that split call latency into phases to 0.82  [2026-11-26; by natanasow]
+  #6041 feat: add MN metrics that split call latency into phases  [2026-11-26; by natanasow]
+  #6036 fix: adapt state overrides and prestate to mirror node v0.167 numeric balance and nonce  [2026-12-01; by ValentinVPK]
+  #6035 feat: cherry-pick add metrics to measure reuse of blocks cached by getBlocksByRange to 0.82  [2026-11-23; by natanasow]
+  #6033 feat: add one log per line and access log  [2026-11-25; by natanasow]
+
+== SDK PARITY: merged in the last 30 days (compare against the focus SDKs) ==
+[hiero-sdk-java] 3 merged
+  #3107 build: disable Gradle remote cache  [2026-12-08]
+  #3081 chore: keep a -SNAPSHOT version in version.txt on main between releases  [2026-11-30]
+  #3061 docs: Fix Javadocs return descriptions  [2026-11-16]
+[hiero-sdk-js] 52 merged
+  #4897 test: add unit tests for TokenKeyValidation  [2026-12-14]
+  #4896 test: cover TransactionId.compare() and its two error paths  [2026-12-14]
+  #4883 fix: match the CLPR Mirror Node lookup contract  [2026-12-14]
+  #4882 feat: add TokenId.equals()  [2026-12-11]
+  #4881 chore: type the ASN1Decoder results instead of any  [2026-12-11]
+  #4880 test: cover Ed25519 key parsing in the cryptography package  [2026-12-11]
+  #4879 refactor: use GrpcStatus constants instead of numeric codes in TopicMessageQuery  [2026-12-11]
+  #4878 test: cover the PublicKey factories and byte conversions in the cryptography package  [2026-12-11]
+  #4877 test: cover PrivateKey async generation and isDerivable()  [2026-12-11]
+  #4876 test(cryptography): make the Mnemonic checksum test fail when no error is thrown  [2026-12-11]
+  #4875 refactor(cryptography): remove unused hexZeroPadded and getFullPublicKey  [2026-12-11]
+  #4857 fix: keep pre and build in SemanticVersion and add toString()  [2026-12-07]
+  #4855 test: fix spelling mistakes in test names and comments  [2026-12-07]
+  #4853 docs: fix the broken Solo guide links and outdated setup notes  [2026-12-07]
+  #4849 feat(tck): support the mirrorNodeRestUrl setup parameter  [2026-12-07]
+  #4838 fix: keep topicRunningHashVersion and blockNumber in TransactionReceipt  [2026-12-02]
+  #4835 fix: report the missing storage_slot in EvmHookStorageSlot._fromProtobuf() error  [2026-12-02]
+  #4831 feat: export BadEntityIdError from the SDK entry point  [2026-11-30]
+  #4830 fix: return the stored callback from Cache.mnemonicFromString  [2026-11-30]
+  #4829 test: fix vacuous FeeData assertions  [2026-11-27]
+  #4828 fix: handle null values in utility comparisons  [2026-12-02]
+  #4827 fix: encode Solidity function arguments as bytes24  [2026-11-30]
+  #4826 fix: keep approvedForAll=false when rebuilding NFT allowances from bytes  [2026-11-27]
+  #4814 test: add unit tests for the deprecated getters, setters and methods  [2026-11-25]
+  #4813 test: add unit tests for the React Native encoding helpers and NativeMirrorChannel  [2026-11-25]
+  #4812 test: add table-driven test for abstract not implemented methods  [2026-11-25]
+  #4811 test: retry EVM account auto-create on THROTTLED_AT_CONSENSUS  [2026-11-25]
+  #4810 fix: back off a failing mirror node in TopicMessageQuery subscriptions  [2026-11-25]
+  #4809 chore: exclude the deprecated AccountBalanceQuery from coverage  [2026-11-25]
+  #4801 fix: write sentinel values to clear fields in TopicUpdateTransaction  [2026-11-24]
+  #4800 fix: write ledgerId in TopicInfo._toProtobuf()  [2026-11-23]
+  #4797 fix: name the correct class in FreezeType and FeeDataType _fromCode() errors  [2026-11-21]
+  #4795 chore: write cryptography package's coverage paths from repository root  [2026-11-19]
+  #4794 fix(examples): print signatures as hex instead of parsing them as private keys  [2026-11-19]
+  #4791 test: add unit tests for HookCall, FungibleHookCall and NftHookCall  [2026-11-18]
+  #4790 test: add unit tests for GrpcStatus and other enum-style classes  [2026-11-18]
+  #4789 test: add unit tests for FeeSchedule, FeeSchedules, Transfer, SignerSignature and RecordStatusError  [2026-11-19]
+  #4788 fix(cryptography): clearer ECDSA/ED25519 private key length errors  [2026-11-18]
+  #4786 fix: throw a clear error when a wallet without an account ID needs one  [2026-11-16]
+  #4785 feat: align CLPR Phase 2 with the RC4 HAPI  [2026-11-27]
+  #4783 fix: carry chunk valid start nanos into the seconds and read the chunk interval from the full valid starts  [2026-11-16]
+  #4782 test: add signTransaction unit test for Wallet  [2026-11-16]
+  #4780 fix: validate entity id checksums in seven transactions  [2026-11-16]
+  #4779 fix: isolate DelegateContractId cloned EVM address bytes  [2026-11-19]
+  #4772 fix(account): preserve checksum on fromString for AccountId, ContractId and DelegateContractId (#4757)  [2026-11-16]
+  #4762 test: add the missing unit tests for the receipt and record queries and BatchTransaction  [2026-11-16]
+  #4759 test: add the missing unit tests for the topic transactions and queries  [2026-11-17]
+  #4758 test: add the missing unit tests for the node transactions and network queries  [2026-11-17]
+  #4755 test: add the missing unit tests for the file, schedule and freeze transactions and queries  [2026-11-17]
+  #4750 test: cover the Client and Network configuration with unit tests  [2026-11-16]
+  #4736 test: add property tests for the hex, UTF-8, RLP, base64, DER and PEM encodings  [2026-11-16]
+  #4641 feat: add HIP-1535 CLPR transactions, queries and ownership helpers  [2026-11-16]
+[hiero-sdk-go] 8 merged
+  #1915 feat(tck): Add `getAddressBook` method to tck  [2026-12-03]
+  #1914 feat(tck): add getFileContents endpoint  [2026-12-03]
+  #1910 feat(tck): add getTokenNftInfo method  [2026-11-24]
+  #1908 feat: add fuzz tests for entity ID, Hbar and mnemonic parsing  [2026-11-25]
+  #1907 feat: add fuzz tests for key parsing  [2026-11-24]
+  #1906 feat: add fuzz tests for EthereumTransactionData and TransactionFromBytes  [2026-11-27]
+  #1898 ci: add TCK Compatibility job  [2026-11-16]
+  #1897 fix: limit the number of values ABI decoding can produce  [2026-11-16]
+[hiero-sdk-python] 17 merged
+  #2831 chore(ci): Replace pre-commit/action with inline steps  [2026-12-12]
+  #2829 fix: reject TokenCancelAirdropTransaction setter calls after freeze  [2026-12-13]
+  #2821 fix(deps): update cross-spawn and minimatch to address vulnerabilities  [2026-12-03]
+  #2817 fix: refetch issue state before assignment bots assign  [2026-12-12]
+  #2816 fix: accept whole num float and decimal tinybar amts  [2026-11-30]
+  #2814 feat(account): add PublicKey.verify_transaction and AccountInfoFlow  [2026-12-14]
+  #2813 feat: add tokenrejectflow  [2026-12-09]
+  #2808 fix(tck): use AccountInfo values in getAccountInfo response  [2026-12-01]
+  #2805 feat(account): expose alias, ledger ID, and Ethereum nonce  [2026-11-25]
+  #2801 feat: add to_bytes and from_bytes to TokenId  [2026-11-23]
+  #2795 ci: only report broken links when lychee finds them  [2026-11-16]
+  #2794 chore: Refactor integration tests to use env fixture  [2026-11-17]
+  #2793 test: add unit tests for Duration class  [2026-11-16]
+  #2791 feat: Implemet from_protobuf for the token_lifecycle transaction  [2026-11-24]
+  #2790 fix: validate non-negative node_id in NodeUpdateTransaction  [2026-11-15]
+  #2784 feat: add MirrorNodeContractCallQuery and MirrorNodeContractEstimateGasQuery  [2026-11-23]
+  #2775 fix: name the failing part in TransactionId.from_string errors  [2026-11-21]
+[hiero-sdk-rust] 0 merged
+[hiero-sdk-cpp] 0 merged
+[hiero-sdk-swift] 0 merged
+[hiero-sdk-tck] 13 merged
+  #920 docs: explain why an empty topic message fails with an SDK internal error  [2026-12-09]
+  #918 fix: compare mirror schedule public_key_prefix in verifySignatureNotAdded  [2026-12-07]
+  #917 docs: align ContractByteCodeQuery method name with driver  [2026-12-07]
+  #908 fix(ci): select a consensus version published for Solo  [2026-12-01]
+  #898 test: move assert.fail outside try in test-contract-delete-transaction  [2026-12-07]
+  #897 chore: keep Dependabot off @types/node majors above Node 22  [2026-11-30]
+  #894 docs: align ContractCreateTransaction parameters and example with driver  [2026-11-20]
+  #893 fix: update broken and outdated links in docs, README and mirror-node.yaml  [2026-11-20]
+  #881 fix: TokenAirdropTransaction / AddTokenTransfer #15 - validate zero mirror balance  [2026-11-20]
+  #877 fix: compare nodeCertHash in AddressBookQuery test #24  [2026-11-19]
+  #857 fix: validate mirror token balances for zero expectations  [2026-11-20]
+  #795 feat: add optional server and Solo orchestration to the TCK action  [2026-12-07]
+  #693 docs: fix typo fileID -> fileId in FileDeleteTransaction input parameters  [2026-11-20]
+
+== YOUR WORK (jexsie) ==
+Your open PRs: 2
+  [hiero-sdk-tck] #899 docs: reconcile MirrorNodeTokenBalanceQuery with the merged mirror REST contract  [CHANGES_REQUESTED; no reviews yet; idle 5d]
+    https://github.com/hiero-ledger/hiero-sdk-tck/pull/899
+  [hiero-sdk-tck] #858 feat: publish the TCK as a CLI package on npm  [CHANGES_REQUESTED; coderabbitai: COMMENTED; idle 5d]
+    https://github.com/hiero-ledger/hiero-sdk-tck/pull/858
+Review requested from you: 0
+Assigned to you: 6
+  [hiero-sdk-tck] #899 docs: reconcile MirrorNodeTokenBalanceQuery with the merged mirror REST contract  https://github.com/hiero-ledger/hiero-sdk-tck/pull/899
+  [hiero-sdk-tck] #858 feat: publish the TCK as a CLI package on npm  https://github.com/hiero-ledger/hiero-sdk-tck/pull/858
+  [hiero-sdk-js] #4515 Flaky integration test: HIP-1300 oversize transaction hangs until the 120 s timeout in the chromium suite  https://github.com/hiero-ledger/hiero-sdk-js/issues/4515
+  [hiero-sdk-tck] #736 Publish the TCK as a versioned CLI package on npm (@hiero-ledger/sdk-tck)  https://github.com/hiero-ledger/hiero-sdk-tck/issues/736
+  [hiero-sdk-tck] #716 Align getMirrorNodeTokenBalance with the final token balance contract  https://github.com/hiero-ledger/hiero-sdk-tck/issues/716
+  [hiero-solo-action] #81 Migrating from Composite to JavaScript GitHub Action  https://github.com/hiero-ledger/hiero-solo-action/issues/81
+Threads you're involved in with new activity: 5
+  [hiero-sdk-js] #4872 [Good First Issue]: Test EcdsaPublicKey parsing and ECDSA recovery IDs in the cryptography package  https://github.com/hiero-ledger/hiero-sdk-js/issues/4872
+  [hiero-sdk-js] #4869 [Intermediate]: Test PrivateKey.getRecoveryId() in the cryptography package  https://github.com/hiero-ledger/hiero-sdk-js/issues/4869
+  [hiero-sdk-js] #4865 [Good First Issue]: Add ScheduleId.equals() to compare two schedule IDs  https://github.com/hiero-ledger/hiero-sdk-js/issues/4865
+  [hiero-sdk-js] #4863 [Good First Issue]: Add FileId.equals() to compare two file IDs  https://github.com/hiero-ledger/hiero-sdk-js/issues/4863
+  [hiero-sdk-js] #4630 Add a lean entry point that lets apps register only the SDK classes they use  https://github.com/hiero-ledger/hiero-sdk-js/issues/4630
+
+== CONTRIBUTION CANDIDATES (focus repos only; unassigned, not blocked; top 6 per repo checked) ==
+Score: +2 contribution label, +2 HIP, +1 TCK, +1 active in 30 days.
+
+[hiero-sdk-js] 22 unassigned open issues
+  #4886 [Good First Issue]: Make the require* and convert* tests in test/unit/util.js fail when no error is thrown  (score 3)
+    https://github.com/hiero-ledger/hiero-sdk-js/issues/4886
+    Good First Issue; 2 comments; updated 0d ago; opened 3d ago by Fantomasa
+    STATUS: POSSIBLY CLAIMED by kutluhaneth46 2d ago
+    > ### 🆕🐥 First-Time Friendly This issue is especially welcoming for people who are new to contributing to the **Hiero JS SDK**. We know that opening your first pull request can feel like a big step. Issues labeled **Good First Issue** are designed to make that experience easier, clearer, and more comf…
+    last comment by kutluhaneth46 (2d ago): Hi, I'd like to take this Good First Issue. Please assign it to me. /assign
+    last comment by kutluhaneth46 (0d ago): Friendly ping on assignment. Still happy to take this Good First Issue once I can be assigned.
+  #4884 [Good First Issue]: Remove src/array.js: its arrayEqual() is a duplicate and its arrayStartsWith() is unused  (score 3)
+    https://github.com/hiero-ledger/hiero-sdk-js/issues/4884
+    Good First Issue; 1 comments; updated 2d ago; opened 3d ago by Fantomasa
+    STATUS: POSSIBLY CLAIMED by tannaya7 2d ago
+    > ### 🆕🐥 First-Time Friendly This issue is especially welcoming for people who are new to contributing to the **Hiero JS SDK**. We know that opening your first pull request can feel like a big step. Issues labeled **Good First Issue** are designed to make that experience easier, clearer, and more comf…
+    last comment by tannaya7 (2d ago): Hi, I would like to work on this issue, please assign it to me. /assign
+  #4888 [Good First Issue]: Add unit tests for NodeAddress and NodeAddressBook  (score 3)
+    https://github.com/hiero-ledger/hiero-sdk-js/issues/4888
+    Good First Issue; 1 comments; updated 2d ago; opened 3d ago by Fantomasa
+    STATUS: POSSIBLY CLAIMED by tannaya7 2d ago
+    > ### 🆕🐥 First-Time Friendly This issue is especially welcoming for people who are new to contributing to the **Hiero JS SDK**. We know that opening your first pull request can feel like a big step. Issues labeled **Good First Issue** are designed to make that experience easier, clearer, and more comf…
+    last comment by tannaya7 (2d ago): Hi, I would like to work on this issue, please assign it to me! /assign
+  #4889 [Good First Issue]: Test Timestamp.compare() and Timestamp.fromDate() with a Date, a string and a wrong type  (score 3)
+    https://github.com/hiero-ledger/hiero-sdk-js/issues/4889
+    Good First Issue; 1 comments; updated 3d ago; opened 3d ago by Fantomasa
+    STATUS: POSSIBLY CLAIMED by amirplop 3d ago
+    > ### 🆕🐥 First-Time Friendly This issue is especially welcoming for people who are new to contributing to the **Hiero JS SDK**. We know that opening your first pull request can feel like a big step. Issues labeled **Good First Issue** are designed to make that experience easier, clearer, and more comf…
+    last comment by amirplop (3d ago): I'd like to work on this issue.
+  #4864 [Good First Issue]: Add TopicId.equals() to compare two topic IDs  (score 3)
+    https://github.com/hiero-ledger/hiero-sdk-js/issues/4864
+    Good First Issue; 1 comments; updated 3d ago; opened 3d ago by Jexsie
+    STATUS: POSSIBLY CLAIMED by kgaries-hue 3d ago; OPEN PR LINKED: https://github.com/hiero-ledger/hiero-sdk-js/pull/4894
+    > ### 🆕🐥 First-Time Friendly This issue is especially welcoming for people who are new to contributing to the **Hiero JS SDK**. We know that opening your first pull request can feel like a big step. Issues labeled **Good First Issue** are designed to make that experience easier, clearer, and more comf…
+    last comment by kgaries-hue (3d ago): I'd like to take this one and add `TopicId.equals()` along with unit tests and TypeScript definitions, matching `AccountId.equals()` / `TokenId.equals()`.
+  #4885 [Good First Issue]: Fix the Hbar "contains decimals" test: three of its five inputs never throw  (score 3)
+    https://github.com/hiero-ledger/hiero-sdk-js/issues/4885
+    Good First Issue; 1 comments; updated 3d ago; opened 3d ago by Fantomasa
+    STATUS: POSSIBLY CLAIMED by saon-1075 3d ago
+    > ### 🆕🐥 First-Time Friendly This issue is especially welcoming for people who are new to contributing to the **Hiero JS SDK**. We know that opening your first pull request can feel like a big step. Issues labeled **Good First Issue** are designed to make that experience easier, clearer, and more comf…
+    last comment by saon-1075 (3d ago): I'd like to take this. I'll replace the test with two: one that expects the two sub-tinybar amounts (`tℏ`, `μℏ`) to throw, and one that checks the three unit-less amounts parse to 115,100,000 tinybars…
+
+[hiero-sdk-tck] 104 unassigned open issues
+  #700 Spec docs contradict their implemented tests: deleted-topic TopicInfo and deleted-file FileContents  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-tck/issues/700
+    no labels; 1 comments; updated 7d ago; opened 111d ago by exploreriii
+    STATUS: POSSIBLY CLAIMED by akshat-lakhera 7d ago
+    > suspected - needs triage TopicInfoQuery.md says deleted topic "succeeds, isDeleted=true"; the test asserts INVALID_TOPIC_ID (test-topic-info-query.ts), matching consensus-node behavior. FileContentsQuery.mdsays deleted file "fails with FILE_DELETED"; the test asserts success with empty contents, als…
+    last comment by akshat-lakhera (7d ago): Hi @ddeskov-limechain @Fantomasa, I'd like to work on this issue. I verified that TopicInfoQuery.md and FileContentsQuery.md still list the old deleted-resource expectations while test-topic-info-quer…
+  #923 Investigate intermittent DUPLICATE_TRANSACTION in Java compatibility CI  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-tck/issues/923
+    no labels; 0 comments; updated 7d ago; opened 7d ago by ddeskov-limechain
+    STATUS: looks free
+    > Java compatibility failed twice on #915 at `ad5b887`, using Java SDK v2.79.0 and consensus v0.79.2. The first run returned `DUPLICATE_TRANSACTION` from `mintToken` during NFT allowance setup. The rerun returned the same status from `updateNode` in the nested admin-key case. JS, Go and Test Count pas…
+  #730 Replace running on ubuntu latest runners with self-hosted runners  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-tck/issues/730
+    no labels; 3 comments; updated 7d ago; opened 75d ago by andrewb1269
+    STATUS: looks free
+    > Replace running on `ubuntu-latest` runners with self-hosted runners.
+    last comment by andrewb1269 (75d ago): @hiero-ledger/hiero-sdk-tck-maintainers please take a look at this and let me know if you have any questions. Thank you!
+    last comment by ddeskov-limechain (7d ago): The SDK compatibility lanes and PR formatting already use the `hiero-client-sdk-linux` runners. The compatibility summary and test-count workflow still use `ubuntu-latest`. Should those two jobs move …
+  #866 Add offline conformance tests for whole-transaction body hashing  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-tck/issues/866
+    no labels; 2 comments; updated 14d ago; opened 41d ago by ddeskov-limechain
+    STATUS: POSSIBLY CLAIMED by danielmarv 17d ago
+    > The maintained SDKs are implementing the proposed frozen-body hash in [hub PR #288](https://github.com/hiero-ledger/sdk-collaboration-hub/pull/288), tracked by [JS #4579](https://github.com/hiero-ledger/hiero-sdk-js/issues/4579), [Go #1878](https://github.com/hiero-ledger/hiero-sdk-go/issues/1878) a…
+    last comment by danielmarv (17d ago): can i work on this @ddeskov-limechain
+    last comment by ddeskov-limechain (14d ago): Thanks, @danielmarv. Please take #717 first. The body-hash profile and fixtures are still under review in hiero-ledger/sdk-collaboration-hub#288. Once that contract is agreed, we can scope the TCK imp…
+  #601 `gas` parameter type mismatch in Contract Service  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-tck/issues/601
+    documentation; 4 comments; updated 21d ago; opened 338d ago by rwalworth
+    STATUS: looks free
+    > ## Summary The contract service documentation specifies the `gas` parameter as `int64`, but the actual JSON-RPC requests send it as a **string**. This affects multiple endpoints. ## Affected Endpoints ### ContractCreateTransaction **Documentation** (`docs/test-specifications/contract-service/Contrac…
+    last comment by manishdait (27d ago): @ddeskov-limechain, Thanks for checking in! I think it would be better to address this in #705 itself so that all related documentation changes can be handled together without duplication.
+    last comment by ddeskov-limechain (21d ago): Thanks for suggesting we consolidate these, @manishdait. #894 closed #705 and fixed the ContractCreate gas type. ContractCallQuery already documents `gas` as a string. ContractExecute still documents …
+  #798 Epic: Fix TCK tests that can pass without validating the expected result  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-tck/issues/798
+    Epic; 0 comments; updated 42d ago; opened 42d ago by ddeskov-limechain
+    STATUS: OPEN PR LINKED: https://github.com/hiero-ledger/hiero-sdk-tck/pull/872
+    > ## Problem Some TCK tests can pass even when they have not validated the result they are intended to check. This weakens the TCK's ability to detect SDK compatibility problems. In #797, examples include tests that only validate a response field if they first find a truthy value for that field. If no…
+
+[hiero-sdk-java] 11 unassigned open issues
+  #3105 feat(tck): support the mirrorNodeRestUrl setup parameter  (score 2)
+    https://github.com/hiero-ledger/hiero-sdk-java/issues/3105
+    no labels; 0 comments; updated 10d ago; opened 10d ago by danielmarv
+    STATUS: OPEN PR LINKED: https://github.com/hiero-ledger/hiero-sdk-java/pull/3106
+    > ### Problem The TCK is adding tests for the shared mirror REST HTTP transport (hiero-ledger/sdk-collaboration-hub#286). They run against a scripted mock mirror REST endpoint: hiero-ledger/hiero-sdk-tck#717, with the first test in hiero-ledger/hiero-sdk-tck#913. To reach that mock, `setup` gets a new…
+  #1268 Add HIP-631 Account Virtual Addresses Examples  (score 2)
+    https://github.com/hiero-ledger/hiero-sdk-java/issues/1268
+    enhancement, backlog, services, protobuf; 0 comments; updated 1077d ago; opened 1471d ago by SimiHunjan
+    STATUS: looks free
+    > ### Problem TBD ### Solution TBD ### Alternatives _No response_
+  #2490 Publish the SDK under the Hiero namespace  (score 1)
+    https://github.com/hiero-ledger/hiero-sdk-java/issues/2490
+    no labels; 1 comments; updated 12d ago; opened 439d ago by SimiHunjan
+    STATUS: POSSIBLY CLAIMED by VAISHNA1102 12d ago
+    > As previously announced in September 2024, Hedera projects have migrated to Hiero under Linux Foundation Decentralized Trust. As part of this transition, the Java SDK needs to be published under the Hiero namespace. [Single-Step Cutover ](https://hedera.com/blog/namespace-transition-announcement-hed…
+    last comment by VAISHNA1102 (12d ago): Hi @SimiHunjan , I'd like to contribute to this issue as my first contribution to the Hiero project. I have experience with Java, Spring Boot, REST APIs and backend development. I'd be interested in t…
+  #2180 Re-evaluate scopes for third party dependencies  (score 0)
+    https://github.com/hiero-ledger/hiero-sdk-java/issues/2180
+    no labels; 1 comments; updated 34d ago; opened 697d ago by jjohannes
+    STATUS: POSSIBLY CLAIMED by SVB808 34d ago
+    > ## Background This is about whether some third party dependencies that are currently defined in scope `requires` (**not** re-exported at compile time) should be moved to scope `requires transitive` (re-exported at compile time). ## Status Concretely, it is about the following dependencies defined in…
+    last comment by SVB808 (34d ago): I would like to work on this issue. Please assign the issue to me.
+  #2872 Complete HederaTrustManager certificate validation  (score 0)
+    https://github.com/hiero-ledger/hiero-sdk-java/issues/2872
+    no labels; 2 comments; updated 35d ago; opened 129d ago by ddeskov-limechain
+    STATUS: POSSIBLY CLAIMED by manishdait 35d ago
+    > `HederaTrustManager` (`sdk/src/main/java/com/hedera/hashgraph/sdk/HederaTrustManager.java`) is the `X509TrustManager` used for consensus-node TLS, and it is only a partial implementation: - `checkServerTrusted` only PEM-encodes each certificate in the chain and compares its SHA-384 hash against the …
+    last comment by manishdait (35d ago): @mustafauzunn, @ddeskov-limechain would be interested in working on this if no one else is currently working on it. :)
+    last comment by mustafauzunn (35d ago): Before anyone picks this up, I think the scope needs revisiting. Consensus node TLS certs are self-signed: the previewnet node cert in HederaTrustManagerTest has subject = issuer = CN=0000000, SAN onl…
+  #1182 Client.close() times out if subscribing to mirror gRPC API  (score 0)
+    https://github.com/hiero-ledger/hiero-sdk-java/issues/1182
+    bug; 2 comments; updated 129d ago; opened 1520d ago by steven-sheehy
+    STATUS: looks free
+    > ### Description Attempting to close a `Client` in the middle of a mirror node gRPC API streaming query will block for `closeTimeout` then throw a timeout exception. Since you can't have a subscription without the `Channel` that the `Client` manages for it, it's expected that the SDK would register a…
+    last comment by steven-sheehy (1518d ago): It's even worse than originally believed because `SubscriptionHandle.unsubscribe()` is asynchronous. So even manually unsubscribing first doesn't guarantee that it completes before `Client.close()`. I…
+    last comment by aadityapaliwal (1203d ago): I am using latest version of the library (v2.27.0) and getting this error sometimes. What should be the possible solution? I am using below code. ``` fun getTransactionReceiptInfo(txnIdValue: ByteArra…
+
+[solo] 27 unassigned open issues
+  #5172 migrate from the solo-charts/solo-deployment Helm Chart to a new chart that represents a single Consensus Node solo-charts/consensus-node  (score 1)
+    https://github.com/hiero-ledger/solo/issues/5172
+    P4; 0 comments; updated 4d ago; opened 146d ago by jeromy-cannon
+    STATUS: looks free
+    > ## Summary Install each consensus node as its own Helm release (`consensus-node-<alias>`), next to a shared `solo-deployment` release that holds the network-wide objects. The chart itself: hiero-ledger/solo-charts#307 ## Problem One `solo-deployment` release installs the whole network, so changing o…
+  #6422 Nightly mirror-node-endpoints test hangs at 'Check MinIO' with no diagnostics captured
+  (score 1)
+    https://github.com/hiero-ledger/solo/issues/6422
+    Bug, P1; 1 comments; updated 9d ago; opened 33d ago by JeffreyDallas
+    STATUS: looks free
+    > ## Overview The `Extended Test (mirror-node-endpoints)` job in the Nightly Extended Tests workflow failed on `main` and still failed after 2 reruns (attempt 3): https://github.com/hiero-ledger/solo/actions/runs/42971273050/job/130360637013 `solo one-shot single deploy` failed with `[SOLO-3035] waitF…
+    last comment by mayanksinha17 (9d ago): @JeffreyDallas @jan-milenkov Just to clarify, I understand that #6423 addressed the missing diagnostics and artifact-upload part. My investigation is focused on the remaining MinIO readiness issue, ra…
+  #3321 Enhance Solo for multiple deployments on single machine  (score 1)
+    https://github.com/hiero-ledger/solo/issues/3321
+    P4; 0 comments; updated 10d ago; opened 311d ago by JeffreyDallas
+    STATUS: looks free
+    > Solo concurrency, enhance Solo for multiple deployments on single machine and user, currently local-config has no locking mechanism, and log files and directories could cause issues
+  #1065 when deleting a node we can't get rid of the network node's services due to the way the array is structured without redeploying the other pods/services  (score 1)
+    https://github.com/hiero-ledger/solo/issues/1065
+    P2; 0 comments; updated 10d ago; opened 713d ago by jeromy-cannon
+    STATUS: looks free
+    > should be able to close after https://github.com/hashgraph/solo/issues/1581 The array structure should also go away with #5172
+  #4493 Refactor large files and enforce a rule to keep the code clean  (score 1)
+    https://github.com/hiero-ledger/solo/issues/4493
+    P1, Tech Debt; 1 comments; updated 25d ago; opened 200d ago by Ivo-Yankov
+    STATUS: looks free
+    > Some files have grown to thousands of lines of code, which makes them hard to maintain. For example: - src/commands/node/tasks.ts > 4600 lines - src/commands/flags.ts > 3300 lines - src/commands/mirror-node.ts > 2000 lines - src/commands/network.ts > 1900 lines We should refactor them by splitting t…
+    last comment by jeromy-cannon (194d ago): we should hold off on this work. this work would just be later refactored again unless it aligns with the new architecture.
+  #2516 Enhanced Metrics and Logging Support (Mimir/Loki/Grafana/Alloy)  (score 1)
+    https://github.com/hiero-ledger/solo/issues/2516
+    P2; 2 comments; updated 26d ago; opened 481d ago by jeromy-cannon
+    STATUS: looks free
+    > Enhanced Metrics and Logging Support (Mimir/Loki/Grafana/Alloy): * Adds support for Solo deployed ServiceMonitor, PodLog, and PodMonitor custom resources. * Adds support for metric label configuration via CLI options/arguments. * Reintroduces support for local Mimir/Loki/Grafana/Alloy deployments in…
+    last comment by JeffreyDallas (27d ago): @jeromy-cannon Are these requirements still needed and valid ? if so need more clarification and details
+    last comment by jeromy-cannon (26d ago): @JeffreyDallas , @jan-milenkov , I think we can remove them. They can always be reopened later if requested.
+
+[hiero-solo-action] 0 unassigned open issues
+
+[hiero-json-rpc-relay] 45 unassigned open issues
+  #6079 [UBER EPIC] HIP 1485 - All pending rpc apis to be fully compatible with community tooks ( Pectra)  (score 3)
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6079
+    no labels; 0 comments; updated 4d ago; opened 4d ago by Ferparishuertas
+    STATUS: looks free
+    > https://hips.hedera.com/#hip-1485
+  #6096 `eth_getBalance` answers a block number beyond the head with the current balance and caches it  (score 1)
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6096
+    bug; 0 comments; updated 0d ago; opened 0d ago by ValentinVPK
+    STATUS: looks free
+    > ### Description ### Description `AccountService.extractBlockNumberAndTimestamp` treats a requested block as the tip when it is close to the latest block: ```ts const blockDiff = Number(latestBlock.blockNumber) - requestedBlockNumber; if (blockDiff <= constants.LATEST_BLOCK_TOLERANCE) { return { isLa…
+  #6095 `eth_getLogs` without `fromBlock`/`toBlock` is cached for the full `CACHE_TTL`  (score 1)
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6095
+    bug; 0 comments; updated 0d ago; opened 0d ago by ValentinVPK
+    STATUS: looks free
+    > ### Description `eth_getLogs` uses `@cache` with `skipNamedParams` so that results for `latest`, `pending`, `finalized` and `safe` are not cached. `shouldSkipCachingForNamedParams` in `cache.decorator.ts` only matches those literal strings: ```ts const actualValue = input[key]; if (allowedValues.som…
+  #6094 `eth_call` with a block hash fails on mainnet and testnet  (score 1)
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6094
+    bug; 0 comments; updated 0d ago; opened 0d ago by ValentinVPK
+    STATUS: looks free
+    > ### Description Since #5368 (v0.79.0), `ContractService.call` sends a block hash straight to the mirror node's `/api/v1/contracts/call` in the `block` field. The mirror node looks the 32-byte hash up as a prefix of its 48-byte block hash. On mainnet and testnet this lookup does not finish: the mirro…
+  #6093 `eth_getCode` returns `0x` for a block number that does not exist  (score 1)
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6093
+    bug; 0 comments; updated 0d ago; opened 0d ago by ValentinVPK
+    STATUS: looks free
+    > ### Description `ContractService.getCode` checks that the requested block exists only when the block is given as a hash: ```ts if (isBlockHash(blockNumber) && !(await this.common.getHistoricalBlockResponse(requestDetails, blockNumber, true))) { throw predefined.RESOURCE_NOT_FOUND(`block '${blockNumb…
+  #6092 `eth_getTransactionCount` at a historical block can return the current nonce  (score 1)
+    https://github.com/hiero-ledger/hiero-json-rpc-relay/issues/6092
+    bug; 0 comments; updated 0d ago; opened 0d ago by ValentinVPK
+    STATUS: looks free
+    > ### Description For blocks more than `MAX_BLOCK_RANGE` (5) behind the tip, `AccountService.getAccountNonceFromContractResult` reconstructs the nonce from `/api/v1/accounts/{address}?transactiontype=ETHEREUMTRANSACTION&timestamp=lte:<block.to>&limit=2&order=desc`. That list contains every Ethereum tr…
+
+== BOT ACTIVITY IN WINDOW (counts only) ==
+  hiero-sdk-java: 6, hiero-gradle-conventions: 4, hiero-json-rpc-relay: 4, hiero-sdk-go: 3, hiero-sdk-python: 2, heka-identity-platform: 2, solo: 2, solo-containers: 1
